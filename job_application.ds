@@ -1,0 +1,1295 @@
+/*
+ * Author       : karthikishore111
+ * Generated on : 26-Nov-2025 10:32:11
+ * Version      : 1.0
+ */
+ application "job application"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form job_application_form
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			application_no
+			(
+    			type = autonumber
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			dob
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			gender
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"MALE","FEMALE","OTHER"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			phone_number
+			(
+    			type = phonenumber
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Blood_Group
+			(
+				type = picklist
+				maxchar = 100
+				values = {"O Positive","B Positive","O Negative","B Negative"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Communication_Address
+			(
+    			type = address
+				displayname = "Communication_Address "
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Checkbox
+			(
+				type = checkboxes	
+				values = {"same as Permanent Address"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Permanent_Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Qualification
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			experiences_details
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"fresher","experienced"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			role_of_experienced
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			no_of_years_experienced
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			job_title
+			(
+				type = picklist	
+				values  = job_opening_master_form.ID
+    			displayformat = [job_title]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Job_Description
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			resume_uplode
+			(
+    			type = upload file
+				browse = local_drive, google_docs, zoho_docs
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			declaration
+			(
+    			type = checkbox
+				initial value = false
+    			description
+    			[
+    				type = help_text
+    			 	message = "I hereby declare that all the information provided in my application and resume is true, complete, and correct to the best of my knowledge and belief. I understand that any false statement or misrepresentation may lead to disqualification from the recruit"
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form job_opening_master_form
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			job_title
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			job_descripition
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			no_of_openings
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form update_selection_prosess
+		{
+			displayname = "update selection prosess"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			reg_id
+			(
+				type = picklist	
+				values  = job_application_form.ID
+    			displayformat = [application_no + " - " + Name.first_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			reg_name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			job_role
+			(
+    			type = text
+				displayname = "job role"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			status
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"select","reject"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list job_opening_master_form_Report
+		{
+			displayName = "job_opening_master_form Report"
+			show all rows from job_opening_master_form    
+			(
+				job_title
+				job_descripition
+				no_of_openings
+			)
+		}
+		default list job_application_form_Report
+		{
+			displayName = "job_application_form Report"
+			show all rows from job_application_form    
+			(
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				dob
+				age
+				gender
+				Email
+				phone_number
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Blood_Group
+				Communication_Address  as "Communication_Address "
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Checkbox
+				Permanent_Address 
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Qualification
+				experiences_details
+				no_of_years_experienced
+				job_title
+				Job_Description
+				resume_uplode
+				declaration
+				role_of_experienced
+				application_no
+			)
+		}
+		default list update_selection_prosess_Report
+		{
+			displayName = "update selection prosess Report"
+			show all rows from update_selection_prosess    
+			(
+				reg_id
+				reg_name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				age
+				status
+				job_role as "job role"
+				custom action "SELECT"
+				(
+	  			workflow = Update
+				show action in edit record menu = true
+				column header = "SELECT"
+				)
+				custom action "REJECT"
+				(
+	  			workflow = reject
+				show action in edit record menu = true
+				column header = "REJECT"
+				)
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			condition_set_for_address as "condition set for address"
+			{
+				type =  form
+				form = job_application_form
+				record event = on add or edit
+
+				on user input of Checkbox
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Checkbox == "same as Permanent Address")
+										{
+											input.Permanent_Address = input.Communication_Address;
+										}
+						)
+					}
+				}
+
+			}
+			hidde_field as "hidde field"
+			{
+				type =  form
+				form = job_application_form
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											hide no_of_years_experienced;
+										hide role_of_experienced;
+						)
+					}
+				}
+
+			}
+			show_the_experienced_deta as "show the experienced details"
+			{
+				type =  form
+				form = job_application_form
+				record event = on add or edit
+
+				on user input of experiences_details
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.experiences_details.equalsIgnoreCase("experienced"))
+										{
+											show no_of_years_experienced;
+											show role_of_experienced;
+										}
+										else
+										{
+											hide no_of_years_experienced;
+											hide role_of_experienced;
+										}
+						)
+					}
+				}
+
+			}
+			look_up_data_for_Job_Desc as "look up data for Job Description"
+			{
+				type =  form
+				form = job_application_form
+				record event = on add or edit
+
+				on user input of job_title
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = job_opening_master_form[ID == input.job_title];
+										input.Job_Description = var.job_descripition;
+						)
+					}
+				}
+
+			}
+			age_calculation as "age calculation"
+			{
+				type =  form
+				form = job_application_form
+				record event = on add or edit
+
+				on user input of dob
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// var=zoho.currentdate.getYear();
+										// var1=dob.getYear();
+										// input.age=var-var1;
+										var = input.dob.yearsBetween(today);
+										input.age = var;
+						)
+					}
+				}
+
+			}
+			check_eligible_age_calcul as "check eligible age calculation"
+			{
+				type =  form
+				form = job_application_form
+				record event = on add or edit
+
+				on user input of age
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.age < 18 || input.age > 28)
+										{
+											alert "your not eligible";
+											input.age = null;
+										}
+						)
+					}
+				}
+
+			}
+			disible as "disible"
+			{
+				type =  form
+				form = job_application_form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable age;
+					}
+				}
+
+			}
+			lookup_details_for_select as "lookup details for selection process"
+			{
+				type =  form
+				form = update_selection_prosess
+				record event = on add or edit
+
+				on user input of reg_id
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = job_application_form[ID == input.reg_id];
+										input.reg_name = var.Name;
+										input.age = var.age;
+										input.job_role = var.job_title.job_title;
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+		functions
+		{
+			Update as "Update"
+			{
+				type =  functions
+				form = update_selection_prosess
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						input.status = "SELECT";
+					)
+					}
+				}
+			}
+			reject as "reject"
+			{
+				type =  functions
+				form = update_selection_prosess
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						input.status = "REJECT";
+					)
+					}
+				}
+			}
+		}
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form job_application_form
+			{
+				label placement = left
+			}
+			form job_opening_master_form
+			{
+				label placement = left
+			}
+			form update_selection_prosess
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report job_opening_master_form_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								job_title
+								job_descripition
+								no_of_openings
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								job_title
+								job_descripition
+								no_of_openings
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report job_application_form_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								dob
+								age
+								gender
+								Email
+								phone_number
+								Blood_Group
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								dob
+								age
+								gender
+								Email
+								phone_number
+								Blood_Group
+								Communication_Address as "Communication_Address "
+								Checkbox
+								Permanent_Address
+								Qualification
+								experiences_details
+								no_of_years_experienced
+								job_title
+								Job_Description
+								resume_uplode
+								declaration
+								role_of_experienced
+								application_no
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report update_selection_prosess_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								reg_id
+								reg_name
+								age
+								status
+								job_role as "job role"
+								"SELECT"
+								"REJECT"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								reg_id
+								reg_name
+								age
+								status
+								job_role as "job role"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section job_opening_master_form
+				{
+					displayname = "job_opening_master_form"
+					icon = "tech-desktop"
+					form  job_opening_master_form
+					{
+						icon = "tech-desktop"
+					}
+					report job_opening_master_form_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section job_application_form
+				{
+					displayname = "job_application_form"
+					icon = "tech-desktop"
+					form  job_application_form
+					{
+						icon = "tech-desktop"
+					}
+					report job_application_form_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section update_selection_prosess
+				{
+					displayname = "update selection prosess"
+					icon = "users-2-a-edit"
+					form  update_selection_prosess
+					{
+						icon = "users-2-a-edit"
+					}
+					report update_selection_prosess_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 3
+			font = "lato"
+			color options
+			{
+				color = "2"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form job_application_form
+			{
+				label placement = auto
+			}
+			form job_opening_master_form
+			{
+				label placement = auto
+			}
+			form update_selection_prosess
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form job_application_form
+			{
+				label placement = auto
+			}
+			form job_opening_master_form
+			{
+				label placement = auto
+			}
+			form update_selection_prosess
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

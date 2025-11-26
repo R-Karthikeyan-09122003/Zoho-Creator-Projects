@@ -1,0 +1,776 @@
+/*
+ * Author       : karthikishore111
+ * Generated on : 26-Nov-2025 10:31:29
+ * Version      : 1.0
+ */
+ application "event management"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form event_registation_moster_form
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			reg_name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			reg_phone
+			(
+    			type = phonenumber
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			events_details_moster_form
+			(
+				type = picklist	
+				values  = events_details_moster_form.ID
+    			displayformat = [event_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			event_date
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			guest_limite
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form events_details_moster_form
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			event_name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			event_date
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			guest_limit
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			event_start_date_time
+			(
+    			type = datetime
+				displayname = "event start date & time"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			event_end_date_and_time
+			(
+    			type = datetime
+				displayname = "event end date and time"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list events_details_moster_form_Report
+		{
+			displayName = "events_details_moster_form Report"
+			show all rows from events_details_moster_form    
+			(
+				event_name
+				event_date
+				guest_limit
+				event_start_date_time as "event start date & time"
+				event_end_date_and_time as "event end date and time"
+			)
+		}
+		default list event_registation_moster_form_Report
+		{
+			displayName = "event_registation_moster_form Report"
+			show all rows from event_registation_moster_form    
+			(
+				reg_name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				reg_phone
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				events_details_moster_form
+				event_date
+				guest_limite
+				Email
+				ID
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			lookup_details as "lookup details"
+			{
+				type =  form
+				form = event_registation_moster_form
+				record event = on add or edit
+
+				on user input of events_details_moster_form
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = events_details_moster_form[ID == input.events_details_moster_form];
+										input.event_date = var.event_date;
+										input.guest_limite = var.guest_limit;
+						)
+					}
+				}
+
+			}
+			mem_reduced as "mem reduced"
+			{
+				type =  form
+				form = event_registation_moster_form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = events_details_moster_form[guest_limit == input.guest_limite];
+										if(0 < new.guest_limit)
+										{
+											new.guest_limit=new.guest_limit - 1;
+										}
+						)
+					}
+				}
+
+			}
+			hide_event_name_after_rea as "hide event name after reach the limit"
+			{
+				type =  form
+				form = event_registation_moster_form
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = events_details_moster_form[guest_limit != 0];
+										input.events_details_moster_form:ui.add(var.ID.getall());
+						)
+					}
+				}
+
+			}
+			Zoho_BackStage_Intergrati as "Zoho BackStage Intergration"
+			{
+				type =  form
+				form = events_details_moster_form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											Newmap = Map();
+										Newmap.put("name",input.event_name);
+										Newmap.put("start_time",input.event_start_date_time.toString("yyyy-MM-dd'T'HH:mm:ss'Z'","UTC"));
+										Newmap.put("end_time",input.event_end_date_and_time.toString("yyyy-MM-dd'T'HH:mm:ss'Z'","UTC"));
+										Newmap.put("timezone","Asia/Calcutta");
+										var = invokeurl
+										[
+											url :"https://zohoapis.in/backstage/v3/portals/60058250543/events"
+											type :POST
+											parameters:Newmap.tostring()
+											connection:"zoho_backstage_connection"
+										];
+										info var;
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+		batchworkflow
+		{
+			greeting_remainder
+			{
+    			display name = "greeting remainder"
+    			type = batchworkflow
+    			form = event_registation_moster_form
+    			event = "On Schedule"
+    			start = "10-Sep-2025 01:00:00"
+    			frequency = once
+    			batch size = 50
+    			status = active
+    			on execute 
+    			{
+					actions 
+					{
+						custom deluge script
+						(
+											sendmail
+										[
+											from :zoho.adminuserid
+											to :input.Email
+											subject :input.events_details_moster_form.event_name
+											message :"just remainder for you " + input.event_date
+										]
+						)
+					}
+    			}
+			}
+		}
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	connections
+	{
+		zoho_backstage_connection
+		(
+			displayname = "Zoho Backstage Connection"
+			connector = zoho_backstage_connector
+			permissions = {"create_event","delete_event","get_all_events","get_all_portals","get_event","get_orders","get_portal","update_event"}
+		)
+	}
+	web
+	{
+		forms
+		{
+			form event_registation_moster_form
+			{
+				label placement = left
+			}
+			form events_details_moster_form
+			{
+				label placement = right
+			}
+		}
+		reports
+		{
+			report events_details_moster_form_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								event_name
+								event_date
+								guest_limit
+								event_start_date_time as "event start date & time"
+								event_end_date_and_time as "event end date and time"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								event_name
+								event_date
+								guest_limit
+								event_start_date_time as "event start date & time"
+								event_end_date_and_time as "event end date and time"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report event_registation_moster_form_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								reg_name
+								reg_phone
+								events_details_moster_form
+								event_date
+								guest_limite
+								Email
+								ID
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								reg_name
+								reg_phone
+								events_details_moster_form
+								event_date
+								guest_limite
+								Email
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section events_details_moster_form
+				{
+					displayname = "events_details_moster_form"
+					icon = "tech-desktop"
+					form  events_details_moster_form
+					{
+						icon = "tech-desktop"
+					}
+					report events_details_moster_form_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section event_registation_moster_form
+				{
+					displayname = "event_registation_moster_form"
+					icon = "tech-desktop"
+					form  event_registation_moster_form
+					{
+						icon = "tech-desktop"
+					}
+					report event_registation_moster_form_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 3
+			font = "lato"
+			color options
+			{
+				color = "2"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form event_registation_moster_form
+			{
+				label placement = auto
+			}
+			form events_details_moster_form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = red
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form event_registation_moster_form
+			{
+				label placement = auto
+			}
+			form events_details_moster_form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = red
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

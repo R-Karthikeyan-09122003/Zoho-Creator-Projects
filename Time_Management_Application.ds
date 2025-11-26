@@ -1,0 +1,1484 @@
+/*
+ * Author       : karthikishore111
+ * Generated on : 26-Nov-2025 10:35:45
+ * Version      : 1.0
+ */
+ application "Time Management Application"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "12-hr"
+ 	forms
+	{
+		form Booking_Form
+		{
+			displayname = "Booking Form"
+			success message = "Booking Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Customer_Name
+			(
+    			type = text
+				displayname = "Customer Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Booking_details
+			(
+				type = grid
+				displayname = "Booking details"
+				values  = Booking_Form_sub.ID
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Booking_Form_sub
+		{
+			displayname = "Booking Form sub"
+			success message = "Booking Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Date_field
+			(
+    			type = date
+				displayname = "Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			From_Time
+			(
+    			type = time
+				displayname = "From Time "
+				timedisplayoptions = "hh:mm" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			To_Time
+			(
+    			type = time
+				displayname = "To Time"
+				timedisplayoptions = "hh:mm" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Session
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			staff_id
+			(
+				type = picklist	
+				displayname = "Staff id & Staff Name"
+				values  = Staff_Registert.ID
+    			displayformat = [staff_id]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Session_Master
+		{
+			displayname = "Session Master"
+			success message = "Session Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Session
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Morning","Afternoon","Evening"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			From_Time
+			(
+    			type = time
+				displayname = "From Time "
+				timedisplayoptions = "hh:mm" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			To_Time
+			(
+    			type = time
+				displayname = "To Time"
+				timedisplayoptions = "hh:mm" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Session_Status
+			(
+				type = radiobuttons
+				displayname = "Session Status "
+				maxchar = 100
+				values = {"Active","Inactive"}
+				initial value = "Active"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Shift_Count
+		{
+			displayname = "Shift Count"
+			success message = "Shift Count Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Shift_Count_in_Hours
+			(
+				type = number
+				displayname = "Shift Count in Hours"
+				maxchar = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Staff_Registert
+		{
+			displayname = "Staff Registert"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			staff_id
+			(
+    			type = text
+				displayname = "staff id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			ID_genration_count
+			(
+				type = number
+				displayname = "ID genration count"
+				initial value = 1000
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Session_Session_Times
+			(
+				type = list	
+				displayname = "Session & Session Times"
+				values  = Session_Master.ID
+    			displayformat = [Session + " - " + From_Time + " - " + To_Time]
+				sortorder = ascending
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Session_Masters
+		{
+			displayName = "All Session Masters"
+			show all rows from Session_Master    
+			(
+				Session
+				From_Time as "From Time "
+				To_Time as "To Time"
+				Session_Status as "Session Status "
+			)
+		}
+		default list All_Shift_Counts
+		{
+			displayName = "All Shift Counts"
+			show all rows from Shift_Count    
+			(
+				Shift_Count_in_Hours as "Shift Count in Hours"
+			)
+		}
+		default list Staff_Registert_Report
+		{
+			displayName = "Staff Registert Report"
+			show all rows from Staff_Registert    
+			(
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Email
+				staff_id as "staff id"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				ID_genration_count as "ID genration count"
+				Session_Session_Times as "Session & Session Times"
+			)
+		}
+		default list All_Bookings
+		{
+			displayName = "All Bookings"
+			show all rows from Booking_Form_sub    
+			(
+				Date_field as "Date"
+				From_Time as "From Time "
+				To_Time as "To Time"
+				Session
+				staff_id as "Staff id & Staff Name"
+			)
+		}
+		default list All_Bookings1
+		{
+			displayName = "All Bookings"
+			show all rows from Booking_Form    
+			(
+				Customer_Name as "Customer Name"
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			Shift_Hours_Calculation as "Shift Hours Calculation"
+			{
+				type =  form
+				form = Session_Master
+				record event = on add or edit
+
+				on user input of From_Time
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.From_Time != null)
+										{
+											if(input.Session == "Morning" && input.From_Time < '6:00:00' || input.From_Time > '11:59:00')
+											{
+												alert "Enter Valid Time";
+												input.From_Time = '';
+											}
+											else if(input.Session == "Afternoon" && input.From_Time < '12:00:00' || input.From_Time > '15:59:00')
+											{
+												alert "Enter Valid Time";
+												input.From_Time = '';
+											}
+											else if(input.Session == "Evening" && input.From_Time < '16:00:00' || input.From_Time > '17:59:00')
+											{
+												alert "Enter Valid Time";
+												input.From_Time = '';
+											}
+										}
+										//********************************************************another**********************************************************************************
+										// var = Shift_Count[ID != null];
+										// if(input.From_Time != null)
+										// {
+										// 	input.To_Time = input.From_Time.addHour(var.Shift_Count_in_Hours);
+										// }
+										// else
+										// {
+										// 	input.To_Time = '';
+										// }
+										//***********************************************************************another****************************************************************
+										// var = Shift_Count[ID != null];
+										// if(input.From_Time != null)
+										// {
+										// 	if(input.From_Time <= '20:00:00')
+										// 	{
+										// 		input.To_Time = input.From_Time.addHour(var.Shift_Count_in_Hours);
+										// 	}
+										// 	else if(input.From_Time >= '20:00:00')
+										// 	{
+										// 		hour = 12 - input.From_Time.getHour();
+										// 		minutes = input.From_Time.getMinutes();
+										// 		diff = var.Shift_Count_in_Hours - hour;
+										// 		time = diff.toTime().addMinutes(minutes);
+										// 		input.To_Time = time.getTime();
+										// 	}
+										// }
+						)
+					}
+				}
+
+			}
+			Set_Field_Rules as "Set Field Rules"
+			{
+				type =  form
+				form = Session_Master
+				record event = on add or edit
+					status = inactive
+
+				field rules
+				{
+					actions 
+					{
+						disable To_Time;
+					}
+				}
+
+			}
+			Time_Validation as "Time Validation"
+			{
+				type =  form
+				form = Session_Master
+				record event = on add or edit
+					status = inactive
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = input.From_Time.getHour() >= 12;
+										if(input.From_Time != null)
+										{
+											if(input.Session == "Morning" && new == true)
+											{
+												alert "Enter Valid Time";
+												cancel submit;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			Change_Status as "Change Status"
+			{
+				type =  form
+				form = Session_Master
+				record event = on add or edit
+					status = inactive
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = Session_Master[Session == input.Session];
+										if(new != null)
+										{
+											if(new.Session == input.Session)
+											{
+												new.Session_Status="Inactive";
+												info "Changed";
+											}
+										}
+						)
+					}
+				}
+
+			}
+			To_Time_Validation as "To Time Validation"
+			{
+				type =  form
+				form = Session_Master
+				record event = on add or edit
+
+				on user input of To_Time
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// if(input.Session=="Morning" && input.From_Time > input.To_Time || input.To_Time < '11:59:00')
+										if(input.From_Time != null)
+										{
+											if(input.Session == "Morning" && input.To_Time <= input.From_Time || input.To_Time > '11:59:00')
+											{
+												alert "Enter Valid Date";
+												input.To_Time = '';
+											}
+											else if(input.Session == "Afternoon" && input.To_Time <= input.From_Time || input.To_Time > '15:59:00')
+											{
+												alert "Enter Valid Date";
+												input.To_Time = '';
+											}
+											else if(input.Session == "Evening" && input.To_Time < input.From_Time || input.To_Time < '17:59:00')
+											{
+												alert "Enter Valid Date";
+												input.To_Time = '';
+											}
+										}
+						)
+					}
+				}
+
+			}
+			test as "test"
+			{
+				type =  form
+				form = Session_Master
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = Session_Master[Session == input.Session];
+										if(new.Session == input.Session)
+										{
+											new.Session_Status="Inactive";
+											info "Changed";
+										}
+						)
+					}
+				}
+
+			}
+			id_genrate as "id genrate"
+			{
+				type =  form
+				form = Staff_Registert
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = Staff_Registert[ID != null];
+										input.staff_id = "SID - " + (new.ID_genration_count + 1);
+										new.ID_genration_count=new.ID_genration_count + 1;
+										// var1=id_gen_test[ID==null].id1;
+										// if(var1.isEmpty())
+										// {
+										// input.id1=0;
+										// }
+										// var=id_gen_test[id1!=null].id1 sort by id1 desc;
+										// input.id1=var.toNumber()+1;
+						)
+					}
+				}
+
+			}
+			Field_Rules as "Field Rules"
+			{
+				type =  form
+				form = Staff_Registert
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide ID_genration_count,staff_id;
+					}
+				}
+
+			}
+			Phone_Number_Validation as "Phone Number Validation"
+			{
+				type =  form
+				form = Staff_Registert
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = input.Phone_Number.toList("").get(3);
+										if(var.startswith("1") || var.startswith("2") || var.startswith("3") || var.startswith("4") || var.startswith("5"))
+										{
+											alert "Enter Valid Number number will be Start only 6,7,8,9 ";
+											cancel submit;
+										}
+										if(input.Phone_Number.length() < 13 || input.Phone_Number.length() > 13)
+										{
+											alert "Check Your Enter Phone Number";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			Phone_Number_Validation1 as "Phone Number Validation"
+			{
+				type =  form
+				form = Staff_Registert
+				record event = on add or edit
+					status = inactive
+
+				on user input of Phone_Number
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = input.Phone_Number.toList("").get(3);
+										info var;
+										if(var.startswith("9"))
+										{
+											alert "varuthu";
+										}
+						)
+					}
+				}
+
+			}
+			Time_Calculation as "Time Calculation"
+			{
+				type =  form
+				form = Booking_Form
+				record event = on add or edit
+
+				on user input of Booking_details.To_Time
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = Session_Master[ID != null];
+										for each  k in new
+										{
+											// 	info k.Session ;
+											if(k.From_Time <= row.From_Time && k.To_Time >= row.To_Time)
+											{
+												row.Session=k.Session;
+											}
+										}
+										var = Staff_Registert[Session_Session_Times.Session == row.Session].ID.getAll();
+										row.staff_id:ui.add(var);
+						)
+					}
+				}
+
+			}
+			Dynamic_Clear as "Dynamic Clear"
+			{
+				type =  form
+				form = Booking_Form
+				record event = on add or edit
+
+				on add row of Booking_details
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = Staff_Registert[ID == row.staff_id].ID.getAll();
+										new1 = input.Booking_details.staff_id.getall();
+										new1.removeAll(new);
+										row.staff_id:ui.add(new);
+										// new = Staff_Registert[ID == row.staff_id].ID.getAll();
+										// new1 = input.Booking_details.staff_id.getall();
+										// new.removeAll(new1);
+										// row.staff_id:ui.add(new);
+										//************************************************demo check****************************************************************
+										// new=Staff_Registert[Session_Session_Times.Session==row.Session].ID.getAll();
+										// new1=input.Booking_details.Session.getAll();
+										// new.removeAll(new1);
+										// row.staff_id:ui.add(new);
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Booking_Form
+			{
+				label placement = left
+			}
+			form Booking_Form_sub
+			{
+				label placement = left
+			}
+			form Session_Master
+			{
+				label placement = left
+			}
+			form Shift_Count
+			{
+				label placement = left
+			}
+			form Staff_Registert
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Session_Masters
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Session
+								From_Time as "From Time "
+								To_Time as "To Time"
+								Session_Status as "Session Status "
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Session
+								From_Time as "From Time "
+								To_Time as "To Time"
+								Session_Status as "Session Status "
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Shift_Counts
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Shift_Count_in_Hours as "Shift Count in Hours"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Shift_Count_in_Hours as "Shift Count in Hours"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Staff_Registert_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Email
+								staff_id as "staff id"
+								Phone_Number as "Phone"
+								ID_genration_count as "ID genration count"
+								Session_Session_Times as "Session & Session Times"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Email
+								staff_id as "staff id"
+								Phone_Number as "Phone"
+								ID_genration_count as "ID genration count"
+								Session_Session_Times as "Session & Session Times"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Bookings
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Date_field as "Date"
+								From_Time as "From Time "
+								To_Time as "To Time"
+								Session
+								staff_id as "Staff id & Staff Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Date_field as "Date"
+								From_Time as "From Time "
+								To_Time as "To Time"
+								Session
+								staff_id as "Staff id & Staff Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Bookings1
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Customer_Name as "Customer Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Customer_Name as "Customer Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Booking_Form_sub
+				{
+					icon = "design-2-form"
+				}
+				report All_Bookings
+				{
+					icon = "tech-desktop"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Session_Masters
+				{
+					displayname = "Session Masters"
+					icon = "weather-sun"
+					form  Session_Master
+					{
+						icon = "sport-crown"
+					}
+					report All_Session_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Shift_Counts
+				{
+					displayname = "Shift Counts"
+					icon = "shopping-cash-register"
+					form  Shift_Count
+					{
+						icon = "business-coins"
+					}
+					report All_Shift_Counts
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Staff_Registert
+				{
+					displayname = "Staff Registert"
+					icon = "holidays-sickle"
+					form  Staff_Registert
+					{
+						icon = "holidays-sickle"
+					}
+					report Staff_Registert_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Bookings1
+				{
+					displayname = "Bookings"
+					icon = "shopping-stock"
+					form  Booking_Form
+					{
+						icon = "design-2-form"
+					}
+					report All_Bookings1
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Booking_Form
+			{
+				label placement = auto
+			}
+			form Booking_Form_sub
+			{
+				label placement = auto
+			}
+			form Session_Master
+			{
+				label placement = auto
+			}
+			form Shift_Count
+			{
+				label placement = auto
+			}
+			form Staff_Registert
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Booking_Form
+			{
+				label placement = auto
+			}
+			form Booking_Form_sub
+			{
+				label placement = auto
+			}
+			form Session_Master
+			{
+				label placement = auto
+			}
+			form Shift_Count
+			{
+				label placement = auto
+			}
+			form Staff_Registert
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

@@ -1,0 +1,967 @@
+/*
+ * Author       : karthikishore111
+ * Generated on : 26-Nov-2025 10:18:07
+ * Version      : 1.0
+ */
+ application "student_exam_registation"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form store_employee_detail
+		{
+			displayname = "store employee detail"
+			success message = "Store Employee Detail Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have dob
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Qualification
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Blood_Group
+			(
+				type = picklist
+				maxchar = 100
+				values = {"O Positive","B Positive","AB Positive","O Negative","B Negative","AB Negative"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+    			defaultcountry="in"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Email
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Department
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Role
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Manager","HR","Team Lead","Developer"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have salary
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form student_details
+		{
+			success message = "Data Added Successfully!"
+			subject_field
+			(
+				type = section
+				displayname = "subject"
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Student_details
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = large
+				personal data = true
+			)
+			must have unique reg_number
+			(
+				type = number
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have dob
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have gender
+			(
+				type = picklist
+				maxchar = 100
+				values = {"M","F","other"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have deparatment
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have year_field1
+			(
+				type = number
+				displayname = "year"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have no_of_subject
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have per_sub_amount
+			(
+				type = number
+				initial value = 150
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have total_exam_fees
+			(
+				type = number
+				maxchar = 6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Decision_box1
+			(
+    			type = checkbox
+				displayname = "Decision_box"
+				initial value = true
+    			description
+    			[
+    				type = help_text
+    			 	message = "per subject fees is RS 150"
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list student_details_Report
+		{
+			displayName = "student_details Report"
+			show all rows from student_details    
+			(
+				Student_details 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				reg_number
+				deparatment
+				gender
+				year_field1 as "year"
+				dob
+				total_exam_fees
+				Decision_box1 as "Decision_box"
+				per_sub_amount
+				no_of_subject
+			)
+		}
+		default list All_Store_Employee_Details
+		{
+			displayName = "All Store Employee Details"
+			show all rows from store_employee_detail    
+			(
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				age
+				Qualification
+				Blood_Group
+				Email
+				Department
+				Role
+				dob
+				salary
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			dob_check as "dob check"
+			{
+				type =  form
+				form = student_details
+				record event = on add or edit
+
+				on user input of dob
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.dob != null)
+										{
+											ver = zoho.currentdate.getYear();
+											ver2 = input.dob.getYear();
+											ver3 = ver - ver2;
+											if(ver3 < 18)
+											{
+												alert "sorry you not eligible for reg";
+												input.dob = null;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			no_change as "no change"
+			{
+				type =  form
+				form = student_details
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable per_sub_amount;
+					}
+				}
+
+			}
+			total_fee_auto_calculatio as "total fee auto calculation"
+			{
+				type =  form
+				form = student_details
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable total_exam_fees;
+					}
+				}
+
+			}
+			fees_calculation as "fees calculation"
+			{
+				type =  form
+				form = student_details
+				record event = on add or edit
+
+				on user input of no_of_subject
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.total_exam_fees = input.no_of_subject * input.per_sub_amount;
+						)
+					}
+				}
+
+			}
+			age as "age"
+			{
+				type =  form
+				form = store_employee_detail
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable age;
+					}
+				}
+
+			}
+			age_calculation as "age calculation"
+			{
+				type =  form
+				form = store_employee_detail
+				record event = on add or edit
+
+				on user input of dob
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.dob != null)
+										{
+											var = zoho.currentdate.getYear();
+											var2 = input.dob.getYear();
+											var3 = var - var2;
+											input.age = var3;
+											if(var3 < 18)
+											{
+												alert "you are not eligible for empolyee";
+												input.dob = null;
+											}
+											else
+											{
+												show age;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			role_vice_salary_calculat as "role vice salary calculation"
+			{
+				type =  form
+				form = store_employee_detail
+				record event = on add or edit
+
+				on user input of Role
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Role != null)
+										{
+											if(input.Role == "Manager")
+											{
+												input.salary = 200000;
+												show salary;
+											}
+											else if(input.Role == "HR")
+											{
+												input.salary = 100000;
+												show salary;
+											}
+											else if(input.Role == "Team Lead")
+											{
+												input.salary = 50000;
+												show salary;
+											}
+											else if(input.Role == "Developer")
+											{
+												input.salary = 25000;
+												show salary;
+											}
+											else
+											{
+												input.salary = null;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			salary_stop_edit as "salary stop edit"
+			{
+				type =  form
+				form = store_employee_detail
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable salary;
+					}
+				}
+
+			}
+			age_hidde as "age hidde"
+			{
+				type =  form
+				form = store_employee_detail
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											hide age;
+										hide salary;
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form store_employee_detail
+			{
+				label placement = top
+			}
+			form student_details
+			{
+				label placement = top
+			}
+		}
+		reports
+		{
+			report student_details_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Student_details
+								reg_number
+								deparatment
+								gender
+								year_field1 as "year"
+								dob
+								no_of_subject
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Student_details
+								reg_number
+								deparatment
+								gender
+								year_field1 as "year"
+								dob
+								total_exam_fees
+								Decision_box1 as "Decision_box"
+								per_sub_amount
+								no_of_subject
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Store_Employee_Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								age
+								Qualification
+								Blood_Group
+								Email
+								dob
+								Phone_Number as "Phone"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								age
+								Qualification
+								Blood_Group
+								Email
+								Department
+								Role
+								dob
+								salary
+								Phone_Number as "Phone"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section student_details
+				{
+					displayname = "student_details"
+					icon = "tech-desktop"
+					form  student_details
+					{
+						icon = "tech-desktop"
+					}
+					report student_details_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Store_Employee_Details
+				{
+					displayname = "Store Employee Details"
+					icon = "shopping-shop-location"
+					form  store_employee_detail
+					{
+						icon = "business-business-contact-89"
+					}
+					report All_Store_Employee_Details
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 3
+			font = "lato"
+			color options
+			{
+				color = "2"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form store_employee_detail
+			{
+				label placement = auto
+			}
+			form student_details
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = blue
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form store_employee_detail
+			{
+				label placement = auto
+			}
+			form student_details
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = blue
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

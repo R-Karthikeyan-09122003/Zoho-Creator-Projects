@@ -1,0 +1,1562 @@
+/*
+ * Author       : karthikishore111
+ * Generated on : 26-Nov-2025 10:29:28
+ * Version      : 1.0
+ */
+ application "libary 2"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form book_issue_details
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			book_delivary_count
+			(
+    			type = autonumber
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			member_id
+			(
+				type = picklist	
+				values  = member_details.ID
+    			displayformat = [member_id + " - " + member_name.first_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			member_name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			member_types
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			number_of_taken
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			member_expary_date
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Department
+			(
+				type = picklist
+				maxchar = 100
+				values = {"EEE","ECE","MECH","CSE","IT","GENDREAL","OTHER"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			book_name
+			(
+				type = picklist	
+				values  = order_book[Department == input.Department].ID
+    			displayformat = [book_id + " - " + book_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			book_author_name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			book_qty
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			book_price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			book_issue_date
+			(
+    			type = date
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			book_retrune_date
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form member_details
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			member_name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			member_id
+			(
+    			type = text
+				initial value = "100"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			member_Phone_number
+			(
+    			type = phonenumber
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+	     			 visibility = false
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+	     			 visibility = false
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+	     			 visibility = false
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+	     			 visibility = false
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+	     			 visibility = false
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			member_type_list
+			(
+				type = picklist
+				maxchar = 100
+				values = {"sliver","gold","platinum"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			member_fee
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			no_of_book_taken
+			(
+				type = number
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			joing_date
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			expary_date
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form member_type
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			member_type_list
+			(
+				type = picklist
+				maxchar = 100
+				values = {"sliver","gold","platinum"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			member_fee
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			initial_value
+			(
+				type = number
+				initial value = 100
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			joing_date
+			(
+    			type = date
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			expary_date
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form order_book
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			book_id
+			(
+    			type = autonumber
+				start index = 10001
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Department
+			(
+				type = picklist
+				maxchar = 100
+				values = {"EEE","ECE","MECH","CSE","IT","GENDREAL","OTHER"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			book_name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			author_name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			book_qty
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			book_price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list member_details_Report
+		{
+			displayName = "member_details Report"
+			show all rows from member_details    
+			(
+				member_name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				member_Phone_number
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Address 
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				member_type_list
+				member_fee
+				member_id
+				no_of_book_taken
+				joing_date
+				expary_date
+			)
+		}
+		default list member_type_Report
+		{
+			displayName = "member_type Report"
+			show all rows from member_type    
+			(
+				member_type_list
+				member_fee
+				initial_value
+				joing_date
+				expary_date
+			)
+		}
+		default list order_book_Report
+		{
+			displayName = "order_book Report"
+			show all rows from order_book    
+			(
+				book_name
+				author_name
+				book_id
+				book_price
+				Department
+				book_qty
+			)
+		}
+		default list book_issue_details_Report
+		{
+			displayName = "book_issue_details Report"
+			show all rows from book_issue_details    
+			(
+				member_id
+				member_name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				number_of_taken
+				member_types
+				book_author_name
+				book_qty
+				book_price
+				Department
+				book_name
+				book_delivary_count
+				book_issue_date
+				book_retrune_date
+				member_expary_date
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			member_fee as "member fee"
+			{
+				type =  form
+				form = member_type
+				record event = on add or edit
+
+				on user input of member_type_list
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(member_type_list.equalsIgnoreCase("sliver"))
+										{
+											input.member_fee = 1000;
+											input.expary_date = input.joing_date.addYear(1);
+											// 	input.member_id = "S" + (input.member_id + 1).tostring();
+										}
+										else if(member_type_list.equalsIgnoreCase("gold"))
+										{
+											input.member_fee = 1500;
+											input.expary_date = input.joing_date.addYear(2);
+											// 	input.member_id = "G" + (input.member_id + 1).tostring();
+										}
+										else if(member_type_list.equalsIgnoreCase("platinum"))
+										{
+											input.member_fee = 2000;
+											input.expary_date = input.joing_date.addYear(3);
+											// 	input.member_id = "P" + (input.member_id + 1).tostring();
+										}
+						)
+					}
+				}
+
+			}
+			member_id_details as "member id details"
+			{
+				type =  form
+				form = member_details
+				record event = on add or edit
+
+				on user input of member_type_list
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = member_type[member_type_list == input.member_type_list];
+										a = var.initial_value + 1;
+										if(member_type_list == "sliver")
+										{
+											mem_id = "S" + "_" + a;
+											input.member_fee = var.member_fee;
+											input.joing_date = var.joing_date;
+											input.expary_date = var.expary_date;
+										}
+										else if(member_type_list == "gold")
+										{
+											mem_id = "G" + "_" + a;
+											input.member_fee = var.member_fee;
+											input.joing_date = var.joing_date;
+											input.expary_date = var.expary_date;
+										}
+										else if(member_type_list == "platinum")
+										{
+											mem_id = "P" + "_" + a;
+											input.member_fee = var.member_fee;
+											input.joing_date = var.joing_date;
+											input.expary_date = var.expary_date;
+										}
+										input.member_id = mem_id;
+						)
+					}
+				}
+
+			}
+			look_up_the_member_detail as "look up the member details"
+			{
+				type =  form
+				form = book_issue_details
+				record event = on add or edit
+
+				on user input of member_id
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = member_details[ID == input.member_id];
+										input.member_name = var.member_name;
+										input.member_types = var.member_type_list;
+										input.number_of_taken = var.no_of_book_taken;
+										input.member_expary_date = var.expary_date;
+						)
+					}
+				}
+
+			}
+			book_details_fech as "book details fech"
+			{
+				type =  form
+				form = book_issue_details
+				record event = on add or edit
+
+				on user input of book_name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = order_book[book_name == input.book_name.book_name];
+										input.book_author_name = var.author_name;
+										input.book_qty = var.book_qty;
+										input.book_price = var.book_price;
+						)
+					}
+				}
+
+			}
+			set_return_date as "set return date"
+			{
+				type =  form
+				form = book_issue_details
+				record event = on add or edit
+
+				on user input of member_types
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.member_types.equalsIgnoreCase("sliver"))
+										{
+											if(input.book_retrune_date > input.member_expary_date)
+											{
+												input.book_retrune_date = input.member_expary_date;
+											}
+											else
+											{
+												input.book_retrune_date = input.book_issue_date.addDay(3);
+											}
+										}
+										else if(input.member_types.equalsIgnoreCase("gold"))
+										{
+											if(input.book_retrune_date > input.member_expary_date)
+											{
+												input.book_retrune_date = input.member_expary_date;
+											}
+											else
+											{
+												input.book_retrune_date = input.book_issue_date.addDay(6);
+											}
+										}
+										else
+										{
+											if(input.book_retrune_date > input.member_expary_date)
+											{
+												input.book_retrune_date = input.member_expary_date;
+											}
+											else
+											{
+												input.book_retrune_date = input.book_issue_date.addDay(10);
+											}
+										}
+						)
+					}
+				}
+
+			}
+			member_qty_reduce as "member qty reduce"
+			{
+				type =  form
+				form = book_issue_details
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = member_details[ID = input.member_id];
+										new.no_of_book_taken=new.no_of_book_taken + 1;
+										var = order_book[book_name == input.book_name.book_name];
+										var.book_qty=var.book_qty - 1;
+						)
+					}
+				}
+
+			}
+			role_set_book_taken as "role set book taken"
+			{
+				type =  form
+				form = book_issue_details
+				record event = on add or edit
+
+				on user input of number_of_taken
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.member_types.equalsIgnoreCase("sliver"))
+										{
+											if(input.number_of_taken >= 3)
+											{
+												alert "you alredy reach the limite";
+											}
+										}
+										if(input.member_types.equalsIgnoreCase("gold"))
+										{
+											if(input.number_of_taken >= 5)
+											{
+												alert "you alredy reach the limite";
+											}
+										}
+										else
+										{
+											if(input.number_of_taken >= 7)
+											{
+												alert "you alredy reach the limite";
+											}
+										}
+						)
+					}
+				}
+
+			}
+			qty_incred as "qty incred"
+			{
+				type =  form
+				form = member_details
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = member_type[member_type_list = input.member_type_list];
+										new.initial_value=new.initial_value + 1;
+						)
+					}
+				}
+
+			}
+			delay_book_retune_alart as "delay book retune alart"
+			{
+				type =  form
+				form = book_issue_details
+				record event = on add or edit
+
+				on user input of member_id
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.member_id == member_id && book_retrune_date > input.book_issue_date)
+										{
+											alert "alredy taken book is not return for return date";
+										}
+						)
+					}
+				}
+
+			}
+			same_author_role_set1 as "same author role set"
+			{
+				type =  form
+				form = book_issue_details
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											detail = book_issue_details[member_id == input.member_id && book_author_name == input.book_author_name];
+										if(detail.member_id.member_id == input.member_id.member_id && detail.book_author_name == input.book_author_name)
+										{
+											alert "you alredy taken the same author book,so after return take this book";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			return_date_calculation_f as "return date calculation for alredy exp return date"
+			{
+				type =  form
+				form = book_issue_details
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											detail = book_issue_details[member_id == input.member_id && book_retrune_date > input.book_issue_date];
+										if(detail.member_id.member_id == input.member_id.member_id && detail.book_retrune_date > input.book_issue_date)
+										{
+											alert "you alredy miss the retun date for alredy taken book so you will return the book first";
+											cancel submit;
+										}
+										// detail = book_issue_details[member_id == input.member_id && book_author_name == input.book_author_name];
+										// if(detail.member_id.member_id == input.member_id.member_id && detail.book_author_name == input.book_author_name)
+										// {
+										// 	alert "you alredy taken the same author book,so after return take this book";
+										// 	cancel submit;
+										// }
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form book_issue_details
+			{
+				label placement = left
+			}
+			form member_details
+			{
+				label placement = left
+			}
+			form member_type
+			{
+				label placement = left
+			}
+			form order_book
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report member_details_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								member_name
+								member_Phone_number
+								Address
+								member_type_list
+								member_fee
+								member_id
+								no_of_book_taken
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								member_name
+								member_Phone_number
+								Address
+								member_type_list
+								member_fee
+								member_id
+								no_of_book_taken
+								joing_date
+								expary_date
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report member_type_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								member_type_list
+								member_fee
+								initial_value
+								joing_date
+								expary_date
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								member_type_list
+								member_fee
+								initial_value
+								joing_date
+								expary_date
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report order_book_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								book_name
+								author_name
+								book_id
+								book_price
+								Department
+								book_qty
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								book_name
+								author_name
+								book_id
+								book_price
+								Department
+								book_qty
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report book_issue_details_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								member_id
+								member_name
+								number_of_taken
+								member_types
+								book_author_name
+								Department
+								book_delivary_count
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								member_id
+								member_name
+								number_of_taken
+								member_types
+								book_author_name
+								book_qty
+								book_price
+								Department
+								book_name
+								book_delivary_count
+								book_issue_date
+								book_retrune_date
+								member_expary_date
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section member_details
+				{
+					displayname = "member_details"
+					icon = "tech-desktop"
+					form  member_details
+					{
+						icon = "tech-desktop"
+					}
+					report member_details_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section member_type
+				{
+					displayname = "member_type"
+					icon = "tech-desktop"
+					form  member_type
+					{
+						icon = "tech-desktop"
+					}
+					report member_type_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section order_book
+				{
+					displayname = "order_book"
+					icon = "tech-desktop"
+					form  order_book
+					{
+						icon = "tech-desktop"
+					}
+					report order_book_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section book_issue_details
+				{
+					displayname = "book_issue_details"
+					icon = "tech-desktop"
+					form  book_issue_details
+					{
+						icon = "tech-desktop"
+					}
+					report book_issue_details_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 3
+			font = "lato"
+			color options
+			{
+				color = "2"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form book_issue_details
+			{
+				label placement = auto
+			}
+			form member_details
+			{
+				label placement = auto
+			}
+			form member_type
+			{
+				label placement = auto
+			}
+			form order_book
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = lightred
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form book_issue_details
+			{
+				label placement = auto
+			}
+			form member_details
+			{
+				label placement = auto
+			}
+			form member_type
+			{
+				label placement = auto
+			}
+			form order_book
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = lightred
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

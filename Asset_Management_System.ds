@@ -1,0 +1,1639 @@
+/*
+ * Author       : karthikishore111
+ * Generated on : 26-Nov-2025 10:36:18
+ * Version      : 1.0
+ */
+ application "Asset Management System"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Asset_List
+		{
+			displayname = "Asset List"
+			success message = "Asset List Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Prodect_Name
+			(
+    			type = text
+				displayname = "Prodect Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Asset_Purchase_Details
+		{
+			displayname = "Asset Purchase Details"
+			success message = "Asset Purchase Detail Added Successfully"
+			Purchaser_Details
+			(
+				type = section
+				displayname = "Purchaser Details"
+				visibility = true
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Employee_ID_Name
+			(
+				type = picklist	
+				displayname = "Employee ID & Name"
+				values  = Employee_Register.ID
+    			displayformat = [Staff_ID + " - " + Employee_Name.first_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Role
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Purchase_Date
+			(
+    			type = date
+				displayname = "Purchase Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Assert_Details
+			(
+				type = grid
+				displayname = "Assert Details"
+				values  = EX_Subform_For_Asset_Details.ID
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section
+			(
+				type = section
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Status
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"Processing","Approve","Reject"}
+				initial value = "Processing"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Employee_Register
+		{
+			displayname = "Employee Register"
+			success message = "Employee Register Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Employee_Name
+			(
+    			type = name
+				displayname = "Employee Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+	     			 visibility = false
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Gender
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"Male","Female"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Employee_Role
+			(
+				type = picklist
+				displayname = "Employee Role"
+				maxchar = 100
+				values = {"TL","HR"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Employee_Email
+			(
+    			type = email
+				displayname = "Employee Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Mobile_Number
+			(
+    			type = phonenumber
+				displayname = "Mobile Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Staff_ID
+			(
+    			type = text
+				displayname = "Staff ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			desk_id
+			(
+    			type = text
+				displayname = "desk id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form EX_Subform_For_Asset_Details
+		{
+			displayname = "EX Subform For Asset Details"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Prodect_Name
+			(
+				type = picklist	
+				displayname = "Prodect Name"
+				values  = Asset_List.ID
+    			displayformat = [Prodect_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Qty
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Amount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Image
+			(
+    			type = image
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Product_Repair_Request
+		{
+			displayname = "Product Repair Request"
+			success message = "Product Repair Request Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Employee_ID_Name
+			(
+				type = picklist	
+				displayname = "Employee ID & Name"
+				values  = Employee_Register.ID
+    			displayformat = [Staff_ID + " - " + Employee_Name.first_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Role
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Prodect_Name
+			(
+				type = picklist	
+				displayname = "Prodect Name"
+				values  = Asset_List.ID
+    			displayformat = [Prodect_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Issue
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Employee_Registers
+		{
+			displayName = "All Employee Registers"
+			show all rows from Employee_Register    
+			(
+				Employee_Name  as "Employee Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Employee_Role as "Employee Role"
+				Staff_ID as "Staff ID"
+				Auto_Number as "Auto Number"
+				Employee_Email as "Employee Email"
+				Mobile_Number as "Mobile Number"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Gender
+				desk_id as "desk id"
+			)
+		}
+		default list All_Asset_Purchase_Details
+		{
+			displayName = "All Asset Purchase Details"
+			show all rows from Asset_Purchase_Details    
+			(
+				Employee_ID_Name as "Employee ID & Name"
+				Role
+				Purchase_Date as "Purchase Date"
+				Status
+			)
+		}
+		default list EX_Subform_For_Asset_Details_Report
+		{
+			displayName = "EX Subform For Asset Details Report"
+			show all rows from EX_Subform_For_Asset_Details    
+			(
+				Qty
+				Amount
+				Prodect_Name as "Prodect Name"
+				Image
+			)
+		}
+		default list All_Asset_Lists
+		{
+			displayName = "All Asset Lists"
+			show all rows from Asset_List    
+			(
+				Prodect_Name as "Prodect Name"
+			)
+		}
+		default list All_Product_Repair_Requests
+		{
+			displayName = "All Product Repair Requests"
+			show all rows from Product_Repair_Request    
+			(
+				Employee_ID_Name as "Employee ID & Name"
+				Role
+				Prodect_Name as "Prodect Name"
+				Issue
+			)
+		}
+		pivotchart Gender_View_Pie_Chart
+		{ 
+			displayname = "Gender View Pie Chart"
+						report properties
+			(
+				records displayed = all_records
+				allow export = false
+				allow drilldown and view underlying data = false
+		
+			)
+
+			based on Autoview_1763373433354_Employee_Register
+				show all rows from Employee_Register
+				(
+			Employee_Name  as "Employee Name"
+ 			(
+ 				first_name as "Employee Name"
+ 				prefix as "Employee Name.Prefix"
+ 				last_name as "Employee Name.Last Name"
+ 				suffix as "Employee Name.Suffix"
+     			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+ 			)
+			Gender 
+			Employee_Role  as "Employee Role"
+			Employee_Email  as "Employee Email"
+			Mobile_Number  as "Mobile Number"
+			Staff_ID  as "Staff ID"
+			Auto_Number  as "Auto Number"
+			desk_id  as "desk id"
+				)
+		}
+		pivotchart Status_View
+		{ 
+			displayname = "Status View"
+						report properties
+			(
+				records displayed = all_records
+				allow export = false
+				allow drilldown and view underlying data = false
+		
+			)
+
+			based on Autoview_1763374169591_Asset_Purchase_Details
+				show all rows from Asset_Purchase_Details
+				(
+			Employee_ID_Name  as "Employee ID & Name"
+			Role 
+			Purchase_Date  as "Purchase Date"
+			Status 
+				)
+		}
+	}
+	pages
+	{
+		page Manager_View
+		{
+			displayname = "Manager View"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='51%'\n   \t>\n\t<panel elementName='Panel'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\tmargin = '0px'\n\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'users-man-23'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'outline'\n\/>\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Employee_Registers'\n\t\ttarget = 'new-window'\n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Employee_Register.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Number of Employee'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='49%'\n   \t>\n\t<report \n\telementName='Report'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Gender_View_Pie_Chart'\n\t\n\t\tiszreport = 'true'\n\theightType = 'auto'\n\theightValue = '150'\n\n\/>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<chart \n\telementName='Chart'\n\n\ttype = 'Column'\n\tbgColor = '#FFFFFF'\n\ttheme = 'theme1'\n\tlegendPos = 'center.top'\n\theightType = 'auto'\n\theightValue = '300px'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'EX_Subform_For_Asset_Details'\n\txfield = 'Prodect_Name.Prodect_Name'\n\tyfields = 'value:Qty'\n\/>\n\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='59%'\n   \t>\n\t<report \n\telementName='Report 2'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'All_Employee_Registers'\n\t\n\t\tiszreport = 'false'\n\theightType = 'auto'\n\theightValue = '700'\n\n\/>\n<\/column><column\n   \t\t width='41%'\n   \t>\n\t<report \n\telementName='Report 1'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Status_View'\n\t\n\t\tiszreport = 'true'\n\theightType = 'auto'\n\theightValue = '700'\n\n\/>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			Set_Field_Rules as "Set Field Rules"
+			{
+				type =  form
+				form = Employee_Register
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Staff_ID,desk_id;
+					}
+				}
+
+			}
+			Employee_ID_Create as "Employee ID Create"
+			{
+				type =  form
+				form = Employee_Register
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Staff_ID = input.Employee_Role.subString(0,2) + zoho.currentdate.getYear() + input.Auto_Number;
+						)
+					}
+				}
+
+			}
+			Fatch_Role_From_Employee_ as "Fatch Role From Employee Details"
+			{
+				type =  form
+				form = Asset_Purchase_Details
+				record event = on add or edit
+
+				on user input of Employee_ID_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Employee_ID_Name != null)
+										{
+											new = Employee_Register[ID == input.Employee_ID_Name];
+											input.Role = new.Employee_Role;
+										}
+										else
+										{
+											input.Role = null;
+										}
+						)
+					}
+				}
+
+			}
+			Set_Field_Rules1 as "Set Field Rules"
+			{
+				type =  form
+				form = Asset_Purchase_Details
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Role,Status;
+					}
+				}
+
+			}
+			Drive_Intergration as "Drive Intergration"
+			{
+				type =  form
+				form = Asset_Purchase_Details
+				record event = on add or edit
+					status = inactive
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// var=Asset_List[Prodect_Name==input.Assert_Details.Prodect_Name.Prodect_Name];
+										for each  lap in input.Assert_Details
+										{
+											if(lap.Prodect_Name.Prodect_Name == "Laptops")
+											{
+												var1 = zoho.workdrive.createFolder(input.Purchase_Date.tostring(),"zlzgr3b4a0f0bf45d42b59480ecbd170f2d3c","zoho_oauth_connection");
+												var = var1.get("data").get("id");
+												up1 = zoho.workdrive.uploadFile(lap.Image,var,lap.Image,false,"zoho_oauth_connection");
+											}
+											else if(lap.Prodect_Name.Prodect_Name == "Mobiles")
+											{
+												var2 = zoho.workdrive.createFolder(input.Purchase_Date.tostring(),"zlzgrad35305b291342ffbf5edf90b3ecbdfa","zoho_oauth_connection");
+												var = var2.get("data").get("id");
+												up1 = zoho.workdrive.uploadFile(lap.Image,var,lap.Image,false,"zoho_oauth_connection");
+											}
+											else if(lap.Prodect_Name.Prodect_Name == "Computer Tables")
+											{
+												var3 = zoho.workdrive.createFolder(input.Purchase_Date.tostring(),"zlzgr2c6c38c8d8084b69ac4119c5f2a68eaf","zoho_oauth_connection");
+												var = var3.get("data").get("id");
+												up1 = zoho.workdrive.uploadFile(lap.Image,var,lap.Image,false,"zoho_oauth_connection");
+											}
+											else if(lap.Prodect_Name.Prodect_Name == "Printer")
+											{
+												var4 = zoho.workdrive.createFolder(input.Purchase_Date.tostring(),"zlzgr5cdac9bd1b0d4fd8b3f3471efa0763dd","zoho_oauth_connection");
+												var = var4.get("data").get("id");
+												up1 = zoho.workdrive.uploadFile(lap.Image,var,lap.Image,false,"zoho_oauth_connection");
+											}
+											else if(lap.Prodect_Name.Prodect_Name == "Projector")
+											{
+												var5 = zoho.workdrive.createFolder(input.Purchase_Date.tostring(),"zlzgra20231c41d1f49a78223c109ff0fc76b","zoho_oauth_connection");
+												var = var5.get("data").get("id");
+												up1 = zoho.workdrive.uploadFile(lap.Image,var,lap.Image,false,"zoho_oauth_connection");
+											}
+											else if(lap.Prodect_Name.Prodect_Name == "Wirless Router")
+											{
+												var7 = zoho.workdrive.createFolder(input.Purchase_Date.tostring(),"zlzgr85a37a5bbba6400a9db26ab3c89b706b","zoho_oauth_connection");
+												var = var7.get("data").get("id");
+												up1 = zoho.workdrive.uploadFile(lap.Image,var,lap.Image,false,"zoho_oauth_connection");
+											}
+										}
+										// 	for each k in Assert_Details
+										//     {
+										// 		if(k.Prodect_Name.Prodect_Name == "Laptops" && Purchase_Date)
+										//     }
+						)
+					}
+				}
+
+			}
+			Create_Folder_For_Prodect as "Create Folder For Prodect Name"
+			{
+				type =  form
+				form = Asset_List
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = zoho.workdrive.createFolder(input.Prodect_Name,"zlzgr794ed6af9beb437a955178920f306d1e","zoho_oauth_connection");
+										// input.Parent_Folder_ID = var.get("data").get("id");
+						)
+					}
+				}
+
+			}
+			Intergration_in_zoho_Desk as "Intergration in zoho Desk"
+			{
+				type =  form
+				form = Employee_Register
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											firstmap = Map();
+										firstmap.put("firstName",input.Employee_Name.first_name);
+										firstmap.put("lastName",input.Employee_Name.first_name);
+										firstmap.put("email",input.Employee_Email);
+										firstmap.put("mobile",input.Mobile_Number);
+										var = zoho.desk.create(60056691630,"contacts",firstmap,"zoho_desk_connection");
+										input.desk_id = var.get("id");
+						)
+					}
+				}
+
+			}
+			Rise_Ticket_For_Zoho_desk as "Rise Ticket For Zoho desk"
+			{
+				type =  form
+				form = Product_Repair_Request
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = Employee_Register[ID == input.Employee_ID_Name].desk_id;
+										newmap = Map();
+										// newmap.put("Contact_Name",input.Employee_ID_Name.toString());
+										newmap.put("departmentId",234792000000010772);
+										newmap.put("subject","Issue on My Prodect");
+										newmap.put("contactId",new.toNumber());
+										newmap.put("description",input.Issue);
+										newmap.put("status","Open");
+										var = zoho.desk.create(60056691630,"Tickets",newmap,"zoho_desk_connection");
+						)
+					}
+				}
+
+			}
+			Role_Fach as "Role Fach"
+			{
+				type =  form
+				form = Product_Repair_Request
+				record event = on add or edit
+
+				on user input of Employee_ID_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Employee_ID_Name != null)
+										{
+											var = Employee_Register[ID == input.Employee_ID_Name];
+											input.Role = var.Employee_Role;
+										}
+										else
+										{
+											input.Role = null;
+										}
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+		approval
+		{
+			Approval_Process as "Approval Process"
+			{
+				type =  approval
+				form = Asset_Purchase_Details
+				display fields = [Employee_ID_Name,Role,Purchase_Date]
+				on start
+				{
+				}
+				on level 1
+				{
+					on approve 
+					{
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been approved."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							new = Asset_Purchase_Details[ID != null];
+												new.Status="Approve";
+												for each  lap in input.Assert_Details
+												{
+													if(lap.Prodect_Name.Prodect_Name == "Laptops")
+													{
+														var1 = zoho.workdrive.createFolder(input.Purchase_Date.tostring(),"zlzgr3b4a0f0bf45d42b59480ecbd170f2d3c","zoho_oauth_connection");
+														var = var1.get("data").get("id");
+														up1 = zoho.workdrive.uploadFile(lap.Image,var,lap.Image,false,"zoho_oauth_connection");
+													}
+													else if(lap.Prodect_Name.Prodect_Name == "Mobiles")
+													{
+														var2 = zoho.workdrive.createFolder(input.Purchase_Date.tostring(),"zlzgrad35305b291342ffbf5edf90b3ecbdfa","zoho_oauth_connection");
+														var = var2.get("data").get("id");
+														up1 = zoho.workdrive.uploadFile(lap.Image,var,lap.Image,false,"zoho_oauth_connection");
+													}
+													else if(lap.Prodect_Name.Prodect_Name == "Computer Tables")
+													{
+														var3 = zoho.workdrive.createFolder(input.Purchase_Date.tostring(),"zlzgr2c6c38c8d8084b69ac4119c5f2a68eaf","zoho_oauth_connection");
+														var = var3.get("data").get("id");
+														up1 = zoho.workdrive.uploadFile(lap.Image,var,lap.Image,false,"zoho_oauth_connection");
+													}
+													else if(lap.Prodect_Name.Prodect_Name == "Printer")
+													{
+														var4 = zoho.workdrive.createFolder(input.Purchase_Date.tostring(),"zlzgr5cdac9bd1b0d4fd8b3f3471efa0763dd","zoho_oauth_connection");
+														var = var4.get("data").get("id");
+														up1 = zoho.workdrive.uploadFile(lap.Image,var,lap.Image,false,"zoho_oauth_connection");
+													}
+													else if(lap.Prodect_Name.Prodect_Name == "Projector")
+													{
+														var5 = zoho.workdrive.createFolder(input.Purchase_Date.tostring(),"zlzgra20231c41d1f49a78223c109ff0fc76b","zoho_oauth_connection");
+														var = var5.get("data").get("id");
+														up1 = zoho.workdrive.uploadFile(lap.Image,var,lap.Image,false,"zoho_oauth_connection");
+													}
+													else if(lap.Prodect_Name.Prodect_Name == "Wirless Router")
+													{
+														var7 = zoho.workdrive.createFolder(input.Purchase_Date.tostring(),"zlzgr85a37a5bbba6400a9db26ab3c89b706b","zoho_oauth_connection");
+														var = var7.get("data").get("id");
+														up1 = zoho.workdrive.uploadFile(lap.Image,var,lap.Image,false,"zoho_oauth_connection");
+													}
+												}
+						)
+						}
+					}
+					on reject
+					{
+
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been rejected."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							new = Asset_Purchase_Details[ID != null];
+												new.Status="Reject";
+						)
+						}
+					}
+				}
+			}
+		}
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	connections
+	{
+		zoho_oauth_connection
+		(
+			displayname = "Zoho Work Drive"
+			connector = zoho_oauth
+			permissions = {"WorkDrive.files.CREATE"}
+		)
+		zoho_desk_connection
+		(
+			displayname = "Zoho Desk Connection"
+			connector = zoho_desk
+			permissions = {"create_account","create_agent","create_call","create_contact","create_department","create_event","create_product","create_task","create_ticket","get_account","get_agent","get_all_accounts","get_all_agents","get_all_calls","get_all_contacts","get_all_departments","get_all_events","get_all_products","get_all_tasks","get_all_tickets","get_call","get_contact","get_department","get_event","get_product","get_task","get_ticket","search_accounts","search_calls","search_contacts","search_events","search_products","search_tasks","search_tickets","update_account","update_agent","update_call","update_contact","update_department","update_event","update_product","update_task","update_ticket"}
+		)
+	}
+	web
+	{
+		forms
+		{
+			form Asset_List
+			{
+				label placement = left
+			}
+			form Asset_Purchase_Details
+			{
+				label placement = left
+			}
+			form Employee_Register
+			{
+				label placement = left
+			}
+			form EX_Subform_For_Asset_Details
+			{
+				label placement = left
+			}
+			form Product_Repair_Request
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Employee_Registers
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Employee_Name as "Employee Name"
+								Employee_Role as "Employee Role"
+								Staff_ID as "Staff ID"
+								Auto_Number as "Auto Number"
+								Employee_Email as "Employee Email"
+								Mobile_Number as "Mobile Number"
+								Gender
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Employee_Name as "Employee Name"
+								Employee_Role as "Employee Role"
+								Staff_ID as "Staff ID"
+								Auto_Number as "Auto Number"
+								Employee_Email as "Employee Email"
+								Mobile_Number as "Mobile Number"
+								Gender
+								desk_id as "desk id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Asset_Purchase_Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Employee_ID_Name as "Employee ID & Name"
+								Role
+								Purchase_Date as "Purchase Date"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Employee_ID_Name as "Employee ID & Name"
+								Role
+								Purchase_Date as "Purchase Date"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report EX_Subform_For_Asset_Details_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Qty
+								Amount
+								Prodect_Name as "Prodect Name"
+								Image
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Qty
+								Amount
+								Prodect_Name as "Prodect Name"
+								Image
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Asset_Lists
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Prodect_Name as "Prodect Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Prodect_Name as "Prodect Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Product_Repair_Requests
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Employee_ID_Name as "Employee ID & Name"
+								Role
+								Prodect_Name as "Prodect Name"
+								Issue
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Employee_ID_Name as "Employee ID & Name"
+								Role
+								Prodect_Name as "Prodect Name"
+								Issue
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Gender_View_Pie_Chart
+			{
+				legend = RIGHT
+			}
+ 
+			report Status_View
+			{
+				legend = RIGHT
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Manager_View
+				{
+					displayname = "Manager View"
+					icon = "business-businessman-03"
+					page Manager_View
+					{
+						icon = "business-businessman-03"
+					}
+				}
+				section Asset_Lists
+				{
+					displayname = "Asset Lists"
+					icon = "shopping-receipt-list-43"
+					form  Asset_List
+					{
+						icon = "shopping-receipt-list-43"
+					}
+					report All_Asset_Lists
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Employee_Registers
+				{
+					displayname = "Employee Registers"
+					icon = "business-business-contact-89"
+					form  Employee_Register
+					{
+						icon = "business-business-contact-89"
+					}
+					report All_Employee_Registers
+					{
+						icon = "tech-desktop"
+					}
+ 
+					report Gender_View_Pie_Chart
+					{
+						icon = "business-business-contact-89"
+					}
+				}
+				section Asset_Purchase_Details
+				{
+					displayname = "Asset Purchase Details"
+					icon = "shopping-tag-sale"
+					form  Asset_Purchase_Details
+					{
+						icon = "shopping-tag-sale"
+					}
+					report All_Asset_Purchase_Details
+					{
+						icon = "tech-desktop"
+					}
+ 
+					report Status_View
+					{
+						icon = "shopping-tag-sale"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Product_Repair_Requests
+				{
+					displayname = "Product Repair Requests"
+					icon = "tech-2-l-check"
+					form  Product_Repair_Request
+					{
+						icon = "tech-2-l-check"
+					}
+					report All_Product_Repair_Requests
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section EX_Subform_For_Asset_Details
+				{
+					displayname = "EX Subform For Asset Details"
+					icon = "users-2-contacts-44"
+					form  EX_Subform_For_Asset_Details
+					{
+						icon = "users-2-contacts-44"
+					}
+					report EX_Subform_For_Asset_Details_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Asset_List
+			{
+				label placement = auto
+			}
+			form Asset_Purchase_Details
+			{
+				label placement = auto
+			}
+			form Employee_Register
+			{
+				label placement = auto
+			}
+			form EX_Subform_For_Asset_Details
+			{
+				label placement = auto
+			}
+			form Product_Repair_Request
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = blue
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Asset_List
+			{
+				label placement = auto
+			}
+			form Asset_Purchase_Details
+			{
+				label placement = auto
+			}
+			form Employee_Register
+			{
+				label placement = auto
+			}
+			form EX_Subform_For_Asset_Details
+			{
+				label placement = auto
+			}
+			form Product_Repair_Request
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = blue
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+	reports configuration
+	{
+	
+		Version = 2000046041033
+		Key     = "ZJfTh9RDDHjazFODPBsusyvzj0ORk7W0ExbBkbRdxHh1CVV2dS32JnsJdk2DTCK7d2gXUCWBdN1PvCsnHgUS9BwdQmz02EuUb6Vg"
+	}
+}

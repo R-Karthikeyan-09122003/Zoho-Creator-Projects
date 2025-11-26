@@ -1,0 +1,4308 @@
+/*
+ * Author       : karthikishore111
+ * Generated on : 26-Nov-2025 10:34:08
+ * Version      : 1.0
+ */
+ application "Bank Application"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Account_Audit_Master_Form
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			audit_id
+			(
+    			type = text
+				displayname = "audit id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 20001
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			action_type
+			(
+				type = picklist
+				displayname = "action type"
+				maxchar = 100
+				values = {"Create","Update","Closure"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			account_number
+			(
+    			type = text
+				displayname = "account number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			module
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Customer","SB","RD","Transaction"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Date_field
+			(
+    			type = date
+				displayname = "Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			transection_type
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			amount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form customer_moster
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			aadhar_uplode
+			(
+    			type = upload file
+				displayname = "aadhar uplode"
+				browse = local_drive
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			customer_name
+			(
+    			type = text
+				displayname = "customer name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+						AI_Properties
+						(
+									fieldtype = OCR
+									modelname = "aadhar_card_test"
+									basefield = aadhar_uplode
+									taggedfield = "aadhar name"
+						)
+			)
+			aadhar_number
+			(
+    			type = text
+				displayname = "aadhar number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+						AI_Properties
+						(
+									fieldtype = OCR
+									modelname = "aadhar_card_test"
+									basefield = aadhar_uplode
+									taggedfield = "aadhar number"
+						)
+			)
+			dob
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			gender
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"MALE","FEMALE","OTHER"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Father_name
+			(
+    			type = name
+				displayname = "Father name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+	     			 visibility = false
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			customer_mobile_number
+			(
+    			type = phonenumber
+				displayname = "customer mobile number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			customer_email_id
+			(
+    			type = email
+				displayname = "customer email id"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			customer_address
+			(
+    			type = address
+				displayname = "customer address"
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+	     			 visibility = false
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+	     			 visibility = false
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			customer_id
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			count_field
+			(
+				type = number
+				displayname = "count"
+				initial value = 45200
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			profile_photo
+			(
+    			type = image
+				displayname = "profile photo"
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form RD_Closure_Form
+		{
+			displayname = "RD Closure Form"
+			success message = "Rd Closure Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			transection_date
+			(
+    			type = date
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			rd_close_id
+			(
+    			type = text
+				displayname = "rd close id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 5002533020000
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			RD_account_number
+			(
+				type = picklist	
+				displayname = "RD account number"
+				values  = RD_master[RD_account_status == "open"].ID
+    			displayformat = [RD_account_number]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			RD_Account_holder_name
+			(
+    			type = text
+				displayname = "RD Account holder name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			starting_date
+			(
+    			type = date
+				displayname = "starting date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			end_date
+			(
+    			type = date
+				displayname = "end date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Transaction_Type
+			(
+				type = radiobuttons
+				displayname = "Transaction Type"
+				maxchar = 100
+				values = {"withdraw"}
+				initial value = "withdraw"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Maturity_Amount
+			(
+				displayname = "Maturity Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form RD_Transaction_Form
+		{
+			displayname = "RD Transaction Form"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			transection_id
+			(
+    			type = autonumber
+				start index = 2568844160096586055
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			transection_date
+			(
+    			type = date
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			RD_account_number
+			(
+				type = picklist	
+				displayname = "RD account number"
+				values  = RD_master.ID
+    			displayformat = [RD_account_number]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			account_type
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			RD_Account_holder_name
+			(
+    			type = text
+				displayname = "RD Account holder name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			rd_open_date
+			(
+    			type = date
+				displayname = "rd open date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			rd_end_date
+			(
+    			type = date
+				displayname = "rd end date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			maturity_month
+			(
+				type = number
+				displayname = "maturity month"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			remaining_month_to_pay
+			(
+				type = number
+				displayname = "remaining month to pay"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			next_due_date
+			(
+    			type = date
+				displayname = "next due date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			intrest_rate
+			(
+    			type = percentage
+				displayname = "intrest rate"
+				initial value = 0%
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			maturity_amount
+			(
+				displayname = "maturity amount"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			monthly_pay_amount
+			(
+				displayname = "monthly pay amount"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			RD_Balance_Before_Transaction
+			(
+				displayname = "RD Balance Before Transaction"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			fine_amount
+			(
+				displayname = "fine amount"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			enter_amount
+			(
+				displayname = "enter amount"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			total_amount
+			(
+				displayname = "total amount"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form RD_master
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have SB_account_number
+			(
+				type = picklist	
+				displayname = "SB account number"
+				values  = savings_master.ID
+    			displayformat = [sb_account_number]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have customer_name
+			(
+    			type = text
+				displayname = "customer name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have deposit_balance
+			(
+				displayname = "deposit balance"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have account_status
+			(
+    			type = text
+				displayname = "account status"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have account_open_date
+			(
+    			type = date
+				displayname = "account open date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have RD_deposit_amount
+			(
+				displayname = "RD deposit amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have monthly_pay_amount
+			(
+				displayname = "monthly pay amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have maturity_months
+			(
+				type = number
+				displayname = "maturity months"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have total_month_to_pay
+			(
+				type = number
+				displayname = "total month to pay"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have RD_deposit_starting_date
+			(
+    			type = date
+				displayname = "RD deposit starting date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have rd_end_date
+			(
+    			type = date
+				displayname = "rd end date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have next_due_date
+			(
+    			type = date
+				displayname = "next due date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have intrest
+			(
+    			type = percentage
+				displayname = "interest"
+				initial value = 7%
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have maturity_amount
+			(
+				displayname = "maturity amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have RD_account_status
+			(
+				type = radiobuttons
+				displayname = "RD account status"
+				maxchar = 100
+				values = {"open","close"}
+				initial value = "open"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			RD_account_number
+			(
+    			type = text
+				displayname = "RD account number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			count_field
+			(
+				type = number
+				displayname = "count"
+				initial value = 5025100
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Checkbox
+			(
+				type = checkboxes	
+				values = {"don’t close the RD before completing its full duration if you close RD half of the amount will be given"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form savings_master
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			account_open_date
+			(
+    			type = date
+				displayname = "account open date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			customer_id
+			(
+				type = picklist	
+				displayname = "customer id"
+				values  = customer_moster.ID
+    			displayformat = [customer_id]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			account_status
+			(
+				type = radiobuttons
+				displayname = "account status"
+				maxchar = 100
+				values = {"active","inactive","pending","close"}
+				initial value = "pending"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			starting_deposit
+			(
+				displayname = "starting deposit"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			sb_account_number
+			(
+    			type = text
+				displayname = "sb account number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			count_field
+			(
+				type = number
+				displayname = "count"
+				initial value = 200085000
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			transection_id
+			(
+    			type = autonumber
+				displayname = "transection id"
+				start index = 10001
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form SB_Closure_Form
+		{
+			displayname = "SB Closure Form"
+			success message = "Sb Closure Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			close_id
+			(
+    			type = text
+				displayname = "close id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 5002
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			account_number
+			(
+				type = picklist	
+				displayname = "account number"
+				values  = savings_master[account_status == "active"].ID
+    			displayformat = [sb_account_number]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			customer_name
+			(
+    			type = text
+				displayname = "customer name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			account_status
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"close"}
+				initial value = "close"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			account_open_date
+			(
+    			type = date
+				displayname = "account open date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			account_close_date
+			(
+    			type = date
+				displayname = "account close date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			closing_balance
+			(
+				displayname = "closing balance"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			reason_for_account_close
+			(
+    			type = textarea
+				displayname = "reason for account close "
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form SB_Transaction_Form
+		{
+			displayname = "SB Transaction Form"
+			success message = "Sb Transaction Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			transection_date
+			(
+    			type = date
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			transection_id
+			(
+    			type = autonumber
+				start index = 10200
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			SB_account_number
+			(
+				type = picklist	
+				displayname = "SB account number"
+				values  = savings_master[account_status == "active"].ID
+    			displayformat = [sb_account_number]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			account_type
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			transection_type
+			(
+				type = picklist
+				maxchar = 100
+				values = {"deposit","withdraw","transfer"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			account_number
+			(
+    			type = text
+				displayname = "account number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			account_balance
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			enter_amount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Transaction_Master_Form
+		{
+			displayname = "Transaction Master Form"
+			success message = "Transaction Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			transection_id
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			transection_date
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			account_number
+			(
+    			type = text
+				displayname = "account number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			customer_name
+			(
+    			type = text
+				displayname = "customer name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			account_type
+			(
+    			type = text
+				displayname = "account type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			transection_type
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			amount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			account_balance
+			(
+				displayname = "account balance"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list customer_moster_Report
+		{
+			displayName = "customer_moster Report"
+			show all rows from customer_moster    
+			(
+				dob
+				age
+				gender
+				Father_name  as "Father name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				customer_mobile_number as "customer mobile number"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				customer_email_id as "customer email id"
+				customer_address  as "customer address"
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				aadhar_uplode as "aadhar uplode"
+				customer_id
+				count_field as "count"
+				customer_name as "customer name"
+				aadhar_number as "aadhar number"
+				profile_photo as "profile photo"
+			)
+		}
+		default list savings_master_Report
+		{
+			displayName = "savings_master Report"
+			show all rows from savings_master    
+			(
+				account_open_date as "account open date"
+				customer_id as "customer id"
+				starting_deposit as "starting deposit"
+				age
+				account_status as "account status"
+				sb_account_number as "sb account number"
+				count_field as "count"
+				name
+				Email
+				transection_id as "transection id"
+			)
+		}
+		default list RD_master_Report
+		{
+			displayName = "RD_master Report"
+			show all rows from RD_master    
+			(
+				SB_account_number as "SB account number"
+				deposit_balance as "deposit balance"
+				account_open_date as "account open date"
+				RD_deposit_amount as "RD deposit amount"
+				RD_deposit_starting_date as "RD deposit starting date"
+				maturity_months as "maturity months"
+				next_due_date as "next due date"
+				maturity_amount as "maturity amount"
+				RD_account_status as "RD account status"
+				customer_name as "customer name"
+				account_status as "account status"
+				intrest as "interest"
+				RD_account_number as "RD account number"
+				count_field as "count"
+				total_month_to_pay as "total month to pay"
+				monthly_pay_amount as "monthly pay amount"
+				rd_end_date as "rd end date"
+				Checkbox
+			)
+		}
+		default list RD_Transaction_Form_Report
+		{
+			displayName = "RD Transaction Form  Report"
+			show all rows from RD_Transaction_Form    
+			(
+				transection_id
+				transection_date
+				RD_account_number as "RD account number"
+				RD_Account_holder_name as "RD Account holder name"
+				rd_open_date as "rd open date"
+				maturity_month as "maturity month"
+				remaining_month_to_pay as "remaining month to pay"
+				next_due_date as "next due date"
+				intrest_rate as "intrest rate"
+				maturity_amount as "maturity amount"
+				monthly_pay_amount as "monthly pay amount"
+				RD_Balance_Before_Transaction as "RD Balance Before Transaction"
+				enter_amount as "enter amount"
+				account_type
+				rd_end_date as "rd end date"
+				fine_amount as "fine amount"
+				total_amount as "total amount"
+			)
+		}
+		default list All_Sb_Transactions
+		{
+			displayName = "All Sb Transactions"
+			show all rows from SB_Transaction_Form    
+			(
+				transection_date
+				transection_id
+				SB_account_number as "SB account number"
+				name
+				age
+				Email
+				account_type
+				transection_type
+				account_number as "account number"
+				enter_amount
+				account_balance
+			)
+		}
+		default list All_Transaction_Masters
+		{
+			displayName = "All Transaction Masters"
+			show all rows from Transaction_Master_Form    
+			(
+				transection_id
+				transection_date
+				customer_name as "customer name"
+				account_type as "account type"
+				transection_type
+				amount
+				account_balance as "account balance"
+				account_number as "account number"
+			)
+			group by
+			(
+				account_type ascending
+			)
+			sort by
+			(
+				account_type ascending
+			)
+			conditional formatting
+			(
+				"New Formatting"
+				{
+				condition = (transection_type == "withdraw")
+				fields = [transection_id]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+				"New Formatting"
+				{
+				condition = (transection_type == "deposit")
+				fields = [transection_id]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+				"New Formatting"
+				{
+				condition = (transection_type == "transfer")
+				fields = [transection_id]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+				"New Formatting"
+				{
+				condition = (transection_type == "credit")
+				fields = [transection_id]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+			)
+		}
+		default list All_Sb_Closures
+		{
+			displayName = "All Sb Closures"
+			show all rows from SB_Closure_Form    
+			(
+				close_id as "close id"
+				Auto_Number as "Auto Number"
+				account_number as "account number"
+				customer_name as "customer name"
+				account_open_date as "account open date"
+				account_close_date as "account close date"
+				closing_balance as "closing balance"
+				reason_for_account_close as "reason for account close "
+				account_status
+			)
+		}
+		default list All_Rd_Closures
+		{
+			displayName = "All Rd Closures"
+			show all rows from RD_Closure_Form    
+			(
+				rd_close_id as "rd close id"
+				Auto_Number as "Auto Number"
+				RD_account_number as "RD account number"
+				RD_Account_holder_name as "RD Account holder name"
+				Maturity_Amount as "Maturity Amount"
+				starting_date as "starting date"
+				end_date as "end date"
+				Transaction_Type as "Transaction Type"
+				transection_date
+			)
+		}
+		default list Account_Audit_Master_Form_Report
+		{
+			displayName = "Account_Audit_Master_Form Report"
+			show all rows from Account_Audit_Master_Form    
+			(
+				audit_id as "audit id"
+				Auto_Number as "Auto Number"
+				action_type as "action type"
+				module
+				account_number as "account number"
+				Date_field as "Date"
+				amount
+				transection_type
+			)
+		}
+	}
+	pages
+	{
+		page bank_application
+		{
+			displayname = "bank application"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='50%'\n   \t>\n\t<panel elementName='Panel'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginRight = '10px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n\tcolor = '#2D2D2D'\n\tbgColor = '#28D8B0'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'users-2-b-check'\n\tsize = '22px'\n\tcornerRadius = '20px'\n\ticonType = 'solid'\n\/>\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '0px'\n\tmarginRight = '10px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n    borderColor = '#2D2D2D'\n    borderWidth = '0px'\n\tcolor = '#2D2D2D'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\twidth = '80px'\n\theight = '80px'\n\ttype = 'icon'\n\tvalue = 'users-2-meeting'\n\tsize = '38px'\n\tcornerRadius = '40px'\n\ticonType = 'outline'\n\/>\n<\/pc>\n<\/pr>\n<\/pc><pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#FF4C2F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.savings_master.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '28px'\n\tbold = 'true' \n\tfontFamily = 'heuristica, tinos, times, serif' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'NO OF ACTIVE ACCOUNTS IN SB'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='50%'\n   \t>\n\t<panel elementName='Panel 2'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginRight = '10px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n\tcolor = '#2D2D2D'\n\tbgColor = '#28D8B0'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'users-2-b-check'\n\tsize = '22px'\n\tcornerRadius = '20px'\n\ticonType = 'solid'\n\/>\n<\/pc><pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.RD_master.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '28px'\n\tbold = 'true' \n\tfontFamily = 'heuristica, tinos, times, serif' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'NO OF ACTIVE ACCOUNT IN RD'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='32%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '0px'\n\tmarginRight = '10px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n    borderColor = '#2D2D2D'\n    borderWidth = '0px'\n\tcolor = '#2D2D2D'\n\tbgColor = '#F34326'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'business-currency-dollar'\n\tsize = '22px'\n\tcornerRadius = '20px'\n\ticonType = 'outline'\n\/>\n<\/pc><pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tparameters = 'transection report' \n\t\tcomponentLinkName = 'All_Transaction_Masters'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'TOTAL TRANSECTION'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenPage'\n\t\tparameters = 'transection' \n\t\tcomponentLinkName = 'bank_application'\n\t\ttarget = 'new-window'\n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '2px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'COMMA'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Transaction_Master_Form.account_balance.sum'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='35%'\n   \t>\n\t<panel elementName='Panel 5'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#FF4C2F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'COMMA'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Transaction_Master_Form.amount.sum'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\n\n\n\n\n\n\t  value = 'New employees this month'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='33%'\n   \t>\n\t<panel elementName='Panel 4'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#FF4C2F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'COMMA'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t\tcriteria = 'transection_date == zoho.currentdate'\n\t  value = 'thisapp.Transaction_Master_Form.amount.sum'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'TODAY TOTAL TRANSAECTION'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='50%'\n   \t>\n\t<panel elementName='Panel 3'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\twidth = '32%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<button \n\t\tmargin = '0px'\n\tpaddingTop = '12px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '12px'\n\n    action = 'OpenReport'\n\t\tparameters = 'zc_LoadIn=embed-savings' \n\t\tcomponentLinkName = 'All_Sb_Transactions'\n\t\ttarget = 'same-window'\n\tcolor = '#FFFFFF'\n\tsize = '14px'\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\ttext ='savings transcation'\n\t\tbgColor = 'theme'\n\t\tcornerRadius = '60px' \n\/>\n<\/pc>\n<\/pr>\n<\/pc><pc \n\t\tpadding = '17px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\twidth = '36%'\n\t\thAlign = 'center'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<button \n\t\tmargin = '0px'\n\tpaddingTop = '12px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '12px'\n\n    action = 'OpenReport'\n\t\tparameters = '\u200Czc_LoadIn=embed-report' \n\t\tcomponentLinkName = 'RD_Transaction_Form_Report'\n\t\ttarget = 'same-window'\n\tcolor = '#FFFFFF'\n\tsize = '14px'\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\ttext ='Rounded'\n\t\tbgColor = 'theme'\n\t\tcornerRadius = '60px' \n\/>\n<\/pc>\n<\/pr>\n<\/pc><pc \n\t\tpaddingTop = '17px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '17px'\n\tpaddingBottom = '17px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\twidth = '32%'\n\t\thAlign = 'center'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<button \n\t\tmargin = '0px'\n\tpaddingTop = '12px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '12px'\n\n\tcolor = '#FFFFFF'\n\tsize = '14px'\n\ttext ='Rounded'\n\t\tbgColor = 'theme'\n\t\tcornerRadius = '60px' \n\/>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='50%'\n   \t>\n\t<chart \n\telementName='Chart'\n\n\ttype = 'Pie'\n\txtitle = 'MALE'\n\tytitle = 'FEMALE'\n\tbgColor = '#959595'\n\ttheme = 'theme2'\n\tlegendPos = 'center.top'\n\theightType = 'auto'\n\theightValue = '300px'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'savings_master'\n\txfield = 'customer_id.gender'\n\tyfields = 'count:customer_id.gender'\n\/>\n\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet' elementName='HTML Snippet'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet()\ncontent\n&lt;%{\n\t%&gt;\n&lt;div style=&quot;height:250px;&quot; name=&quot;savings&quot;&gt;&lt;\/div&gt;\n&lt;%\n\n}%&gt;]]>\n<\/dsp>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet1' elementName='HTML Snippet 1'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet1()\ncontent\n&lt;%{\n\t%&gt;\n&lt;div style=&quot;height:500px;&quot; name=&quot;report&quot;&gt;&lt;\/div&gt;\n&lt;%\n\n}%&gt;]]>\n<\/dsp>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+	}
+
+
+		 functions
+		 {
+			 Deluge
+			 {
+				 bool check_negative(float amount)
+                 {
+                 	if(amount < 0)
+                 	{
+                 		return true;
+                 	}
+                 	else
+                 	{
+                 		return false;
+                 	}
+                 }
+			 }
+		 }
+		workflow
+		{
+		form
+		{
+			age_calculation as "age calculation"
+			{
+				type =  form
+				form = customer_moster
+				record event = on add or edit
+
+				on user input of dob
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.age = input.dob.yearsBetween(zoho.currentdate);
+						)
+					}
+				}
+
+			}
+			customer_id as "customer id"
+			{
+				type =  form
+				form = customer_moster
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = customer_moster[ID != null];
+										input.customer_id = "CUST" + input.age + zoho.currentdate.getYear() + (var.count_field + 1).tostring();
+										var.count_field=var.count_field + 1;
+						)
+					}
+				}
+
+			}
+			hide as "hide"
+			{
+				type =  form
+				form = customer_moster
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											hide customer_id;
+										hide count_field;
+						)
+					}
+				}
+
+			}
+			account_number_genrate as "account number genrate"
+			{
+				type =  form
+				form = savings_master
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											ver = savings_master[ID != null];
+										input.sb_account_number = "SB" + zoho.currentdate.getYear() + (input.age + ver.count_field + 1).tostring();
+										ver.count_field=ver.count_field + 1;
+						)
+					}
+				}
+
+			}
+			look_up_the_data_customer as "look up the data customer master to savings master"
+			{
+				type =  form
+				form = savings_master
+				record event = on add or edit
+
+				on user input of customer_id
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = customer_moster[ID == input.customer_id];
+										input.name = new.customer_name;
+										input.age = new.age;
+										input.Email = new.customer_email_id;
+						)
+					}
+				}
+
+			}
+			hide1 as "hide"
+			{
+				type =  form
+				form = savings_master
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											hide sb_account_number;
+										hide count_field;
+						)
+					}
+				}
+
+			}
+			look_up_the_data_sb_to_rd as "look up the data sb to rd"
+			{
+				type =  form
+				form = RD_master
+				record event = on add or edit
+
+				on user input of SB_account_number
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = savings_master[ID == input.SB_account_number];
+										input.account_open_date = new.account_open_date;
+										input.account_status = new.account_status;
+										input.deposit_balance = new.starting_deposit;
+										input.customer_name = new.name;
+						)
+					}
+				}
+
+			}
+			due_date_calculation1 as "due date calculation"
+			{
+				type =  form
+				form = RD_master
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.next_due_date = input.RD_deposit_starting_date.addMonth(1);
+						)
+					}
+				}
+
+			}
+			maturity_amount_calculati as "maturity amount calculation"
+			{
+				type =  form
+				form = RD_master
+				record event = on add or edit
+
+				on user input of maturity_months
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = input.RD_deposit_amount * input.maturity_months;
+										var = new * input.intrest / 100;
+										input.maturity_amount = var + new;
+										input.total_month_to_pay = input.maturity_months;
+						)
+					}
+				}
+
+			}
+			disible as "disible"
+			{
+				type =  form
+				form = customer_moster
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable age;
+					}
+				}
+
+			}
+			disible1 as "disible"
+			{
+				type =  form
+				form = RD_master
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable account_open_date,customer_name,deposit_balance,intrest,RD_deposit_starting_date,next_due_date,maturity_amount,account_status,count_field,monthly_pay_amount,total_month_to_pay,rd_end_date;
+					}
+					actions 
+					{
+						hide count_field,RD_account_number;
+					}
+				}
+
+			}
+			disible2 as "disible"
+			{
+				type =  form
+				form = savings_master
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable account_open_date,age,Email,name;
+					}
+				}
+
+			}
+			rd_acount_number_genratio as "rd acount number genration"
+			{
+				type =  form
+				form = RD_master
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = RD_master[ID != null];
+										input.RD_account_number = "RD" + zoho.currentdate.getYear() + (new.count_field + 1).tostring();
+										new.count_field=new.count_field + 1;
+						)
+					}
+				}
+
+			}
+			alart_set_same_customer as "alart set same customer"
+			{
+				type =  form
+				form = customer_moster
+				record event = on add or edit
+					status = inactive
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(aadhar_number == input.aadhar_number)
+										{
+											alert "you are alredy create the customer id ";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			find_monthly_pay as "find monthly pay"
+			{
+				type =  form
+				form = RD_master
+				record event = on add or edit
+
+				on user input of RD_deposit_amount
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.monthly_pay_amount = input.RD_deposit_amount;
+						)
+					}
+				}
+
+			}
+			data_faching_rd_account_m1 as "data faching rd account master"
+			{
+				type =  form
+				form = RD_Transaction_Form
+				record event = on add or edit
+
+				on user input of RD_account_number
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = RD_master[ID == input.RD_account_number];
+										input.RD_Account_holder_name = new.customer_name;
+										input.RD_Balance_Before_Transaction = new.RD_deposit_amount;
+										input.intrest_rate = new.intrest;
+										input.maturity_month = new.maturity_months;
+										input.remaining_month_to_pay = new.total_month_to_pay;
+										input.next_due_date = new.next_due_date;
+										input.rd_open_date = new.account_open_date;
+										input.maturity_amount = new.maturity_amount;
+										input.monthly_pay_amount = new.monthly_pay_amount;
+										input.account_type = "RD";
+										input.rd_end_date = new.rd_end_date;
+						)
+					}
+				}
+
+			}
+			rd_deposit_alart_set1 as "rd deposit alart set"
+			{
+				type =  form
+				form = RD_Transaction_Form
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// if(account_type == "RD")
+										// {
+										// 	if(monthly_pay_amount > input.enter_amount)
+										// 	{
+										// 		alert "your enter less amount of you are rd plese enter  your valid rd amount and you are rd amount is " + input.monthly_pay_amount;
+										// 		cancel submit;
+										// 	}
+										// }
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											if(account_type == "RD")
+										{
+											rd = RD_master[ID == input.RD_account_number];
+											if(rd.total_month_to_pay < 0)
+											{
+												alert "yor are complte the rd so colse you rd";
+												cancel submit;
+											}
+										}
+										if(input.remaining_month_to_pay == 0)
+										{
+											alert "you are completed the RD so plz claim your RD Amount";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			amount_red_and_incre as "amount red and incre"
+			{
+				type =  form
+				form = RD_Transaction_Form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											ver = RD_master[ID == input.RD_account_number];
+										ver.RD_deposit_amount=ver.RD_deposit_amount + input.enter_amount;
+										ver.total_month_to_pay=ver.total_month_to_pay - 1;
+										ver.next_due_date=input.next_due_date.addMonth(1);
+										//transection master update 
+										master = insert into Transaction_Master_Form
+										[
+											Added_User=zoho.loginuser
+											transection_id=input.transection_id
+											transection_date=input.transection_date
+											transection_type="deposit"
+											account_type="RD"
+											account_balance=input.RD_Balance_Before_Transaction
+											amount=input.enter_amount
+											customer_name=input.RD_Account_holder_name
+											account_number=input.RD_account_number.RD_account_number
+										];
+						)
+					}
+				}
+
+			}
+			fach_data as "fach data"
+			{
+				type =  form
+				form = SB_Transaction_Form
+				record event = on add or edit
+
+				on user input of SB_account_number
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = savings_master[ID == input.SB_account_number];
+										input.name = new.name;
+										input.age = new.age;
+										input.Email = new.Email;
+										input.account_type = "SB";
+										input.account_balance = new.starting_deposit;
+						)
+					}
+				}
+
+			}
+			hide2 as "hide"
+			{
+				type =  form
+				form = SB_Transaction_Form
+				record event = on add or edit
+
+				field rules
+				{
+					actions  (transection_type == "transfer")
+					{
+						show account_number;
+					}
+				}
+
+			}
+			amount_incresed_and_delet as "amount incresed and delete"
+			{
+				type =  form
+				form = SB_Transaction_Form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											sb = savings_master[ID == input.SB_account_number];
+										if(account_type == "SB")
+										{
+											if(input.transection_type == "withdraw")
+											{
+												sb.starting_deposit=sb.starting_deposit - input.enter_amount;
+												insert into Account_Audit_Master_Form
+												[
+													Added_User=zoho.loginuser
+													transection_type="withdraw"
+													action_type="Update"
+													account_number=input.SB_account_number
+													amount=sb.starting_deposit
+													module="Transaction"
+													Date_field=zoho.currenttime
+												]
+											}
+											else if(input.transection_type == "deposit")
+											{
+												sb.starting_deposit=sb.starting_deposit + input.enter_amount;
+												insert into Account_Audit_Master_Form
+												[
+													Added_User=zoho.loginuser
+													transection_type="deposit"
+													action_type="Update"
+													account_number=input.SB_account_number
+													amount=sb.starting_deposit
+													module="Transaction"
+													Date_field=zoho.currenttime
+												]
+											}
+											else if(input.transection_type == "transfer")
+											{
+												sb.starting_deposit=sb.starting_deposit - input.enter_amount;
+												insert into Account_Audit_Master_Form
+												[
+													Added_User=zoho.loginuser
+													transection_type="transfer"
+													action_type="Update"
+													account_number=input.SB_account_number
+													amount=sb.starting_deposit
+													module="Transaction"
+													Date_field=zoho.currenttime
+												]
+												new = savings_master[sb_account_number == input.account_number];
+												if(new.sb_account_number == input.account_number)
+												{
+													new.starting_deposit=new.starting_deposit + input.enter_amount;
+													insert into Account_Audit_Master_Form
+													[
+														Added_User=zoho.loginuser
+														transection_type="deposit"
+														action_type="Update"
+														account_number=input.SB_account_number.sb_account_number
+														amount=sb.starting_deposit
+														module="Transaction"
+														Date_field=zoho.currenttime
+													]
+												}
+											}
+										}
+										sb = insert into Transaction_Master_Form
+										[
+											Added_User=zoho.loginuser
+											transection_id=input.transection_id
+											transection_date=input.transection_date
+											account_number=input.SB_account_number.sb_account_number
+											account_type="SB"
+											amount=input.enter_amount
+											account_balance=input.account_balance
+											transection_type=input.transection_type
+											customer_name=input.name
+										];
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											// sb = insert into Transaction_Master_Form
+										// [
+										// 	Added_User=zoho.loginuser
+										// 	transection_id=input.transection_id
+										// 	transection_date=input.transection_date
+										// 	account_number=input.SB_account_number
+										// 	account_type="SB"
+										// 	amount=input.enter_amount
+										// 	account_balance=input.account_balance
+										// 	transection_type=input.transection_type
+										// 	customer_name=input.name
+										// ];
+						)
+					}
+				}
+
+			}
+			next_due_date_calculation as "next due date calculation"
+			{
+				type =  form
+				form = RD_Transaction_Form
+				record event = on add or edit
+
+				on user input of transection_date
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.next_due_date = input.transection_date.addMonth(1);
+						)
+					}
+				}
+
+			}
+			closed_id_genrate as "closed id genrate"
+			{
+				type =  form
+				form = SB_Closure_Form
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.close_id = "CLOSE" + input.Auto_Number;
+						)
+					}
+				}
+
+			}
+			look_up_the_data_in_sb_ma as "look up the data in sb master"
+			{
+				type =  form
+				form = SB_Closure_Form
+				record event = on add or edit
+
+				on user input of account_number
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = savings_master[ID == input.account_number];
+										input.customer_name = new.name;
+										input.closing_balance = new.starting_deposit;
+										input.account_open_date = new.account_open_date;
+						)
+					}
+				}
+
+			}
+			status_change as "status change"
+			{
+				type =  form
+				form = SB_Closure_Form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = savings_master[ID == input.account_number];
+										new.account_status=input.account_status;
+										new.starting_deposit=0;
+										//transection insect
+										sk = insert into Transaction_Master_Form
+										[
+											Added_User=zoho.loginuser
+											customer_name=input.customer_name
+											transection_date=input.account_close_date
+											transection_type="debit"
+											transection_id=input.close_id
+											amount=input.closing_balance
+										];
+						)
+					}
+				}
+
+			}
+			check_negative as "check negative"
+			{
+				type =  form
+				form = RD_Transaction_Form
+				record event = on add or edit
+
+				on user input of enter_amount
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(thisapp.check_negative(input.enter_amount))
+										{
+											alert "enter valid amount";
+											input.enter_amount = null;
+										}
+						)
+					}
+				}
+
+			}
+			check_validation as "check validation"
+			{
+				type =  form
+				form = RD_master
+				record event = on add
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(thisapp.check_negative(input.deposit_balance))
+										{
+											cancel submit;
+										}
+										if(thisapp.check_negative(input.RD_deposit_amount))
+										{
+											cancel submit;
+										}
+										if(thisapp.check_negative(input.intrest))
+										{
+											cancel submit;
+										}
+										if(thisapp.check_negative(input.monthly_pay_amount))
+										{
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			rd_account_check as "rd account check"
+			{
+				type =  form
+				form = SB_Closure_Form
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = RD_master[SB_account_number == input.account_number];
+										if(new.SB_account_number == input.account_number && new.RD_account_status == "open")
+										{
+											alert "you have a RD account so not able to close sb account";
+											cancel submit;
+										}
+										if(thisapp.check_negative(input.closing_balance))
+										{
+											alert "enter the valid amount";
+											enter_amount = null;
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			retune_date_calculate as "retune date calculate"
+			{
+				type =  form
+				form = RD_master
+				record event = on add or edit
+
+				on user input of maturity_months
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.rd_end_date = input.RD_deposit_starting_date.addMonth(input.maturity_months);
+						)
+					}
+				}
+
+			}
+			closed_id_genrate1 as "closed id genrate"
+			{
+				type =  form
+				form = SB_Closure_Form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.close_id = "CLOSE" + input.Auto_Number;
+						)
+					}
+				}
+
+			}
+			closed_id_genrate2 as "closed id genrate"
+			{
+				type =  form
+				form = RD_Closure_Form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.rd_close_id = "CLOSE" + input.Auto_Number;
+										new = RD_master[ID == input.RD_account_number];
+										new.account_status="close";
+										new.maturity_amount=0;
+										//insect the data form transection master
+										insert into Transaction_Master_Form
+										[
+											Added_User=zoho.loginuser
+											customer_name=input.RD_Account_holder_name
+											transection_id=input.rd_close_id
+											account_number=input.RD_account_number
+											amount=input.Maturity_Amount
+											transection_type="withdraw"
+											transection_date=input.transection_date
+										]
+						)
+					}
+				}
+
+			}
+			look_up_the_date as "look  up the date"
+			{
+				type =  form
+				form = RD_Closure_Form
+				record event = on add or edit
+
+				on user input of RD_account_number
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = RD_master[ID == input.RD_account_number];
+										input.RD_Account_holder_name = new.customer_name;
+										input.starting_date = new.RD_deposit_starting_date;
+										input.end_date = new.rd_end_date;
+										input.Maturity_Amount = new.maturity_amount;
+						)
+					}
+				}
+
+			}
+			check_negative1 as "check negative"
+			{
+				type =  form
+				form = SB_Transaction_Form
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(thisapp.check_negative(input.enter_amount))
+										{
+											alert "enter the valid amount";
+											input.enter_amount = null;
+											cancel submit;
+										}
+										if(transection_type == "transfer" || transection_type == "withdraw")
+										{
+											if(input.account_balance < input.enter_amount)
+											{
+												alert "you account balance is " + input.account_balance;
+												cancel submit;
+											}
+										}
+										// if(thisapp.check_negative(input.enter_amount))
+										// {
+										// 	alert "enter valid amount";
+										// 	input.enter_amount = null;
+										// }
+						)
+					}
+				}
+
+			}
+			check_negative_number as "check negative number"
+			{
+				type =  form
+				form = RD_Closure_Form
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(thisapp.check_negative(input.Maturity_Amount))
+										{
+											alert "enter the valid amount";
+											enter_amount = null;
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			check_negative2 as "check negative"
+			{
+				type =  form
+				form = savings_master
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(thisapp.check_negative(input.starting_deposit))
+										{
+											alert "enter the valid amount";
+											enter_amount = null;
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			check_minimum_amount as "check minimum amount"
+			{
+				type =  form
+				form = savings_master
+				record event = on add or edit
+
+				on user input of starting_deposit
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.starting_deposit < 500)
+										{
+											alert "minimum deposit balance is 500 you will be enter in  RS" + input.starting_deposit + " " + "so plz enter RS500 ";
+										}
+						)
+					}
+				}
+
+			}
+			check_amount_status as "check amount status"
+			{
+				type =  form
+				form = RD_Transaction_Form
+				record event = on add or edit
+
+				on user input of enter_amount
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(account_type == "RD")
+										{
+											if(monthly_pay_amount > input.enter_amount)
+											{
+												alert "your enter less amount of you are rd plese enter  your valid rd amount and you are rd amount is " + input.monthly_pay_amount;
+												input.enter_amount = null;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			hide3 as "hide"
+			{
+				type =  form
+				form = RD_Transaction_Form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide remaining_month_to_pay,fine_amount,total_amount;
+					}
+				}
+
+			}
+			fine_calculation as "fine calculation"
+			{
+				type =  form
+				form = RD_Transaction_Form
+				record event = on add or edit
+
+				on user input of RD_account_number
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.transection_date > input.next_due_date)
+										{
+											show total_amount;
+											show fine_amount;
+											var = input.transection_date.daysBetween(input.next_due_date);
+											input.fine_amount = var * 100;
+											input.total_amount = input.fine_amount + input.enter_amount;
+										}
+										else
+										{
+											hide fine_amount;
+											hide total_amount;
+										}
+						)
+					}
+				}
+
+			}
+			id_create as "id create"
+			{
+				type =  form
+				form = Account_Audit_Master_Form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.audit_id = "AUDIT" + input.Auto_Number;
+						)
+					}
+				}
+
+			}
+			MASTER_AUDIT_ID as "MASTER AUDIT ID"
+			{
+				type =  form
+				form = customer_moster
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											insert into Account_Audit_Master_Form
+										[
+											Added_User=zoho.loginuser
+											action_type="Create"
+											account_number=input.customer_id
+											module="Customer"
+											Date_field=zoho.currentdate
+										]
+						)
+					}
+				}
+
+			}
+			audit_master as "audit master"
+			{
+				type =  form
+				form = savings_master
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											insert into Account_Audit_Master_Form
+										[
+											Added_User=zoho.loginuser
+											Date_field=zoho.currentdate
+											action_type="Create"
+											account_number=input.sb_account_number
+											amount=input.starting_deposit
+											transection_type="deposit"
+											module="SB"
+										]
+										insert into Transaction_Master_Form
+										[
+											Added_User=zoho.loginuser
+											customer_name=input.name
+											account_type="SB"
+											account_balance=input.starting_deposit
+											account_number=input.sb_account_number
+											transection_id=input.transection_id
+										]
+						)
+					}
+				}
+
+			}
+			insect_the_record_audit_m as "insect the record audit master"
+			{
+				type =  form
+				form = RD_master
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											insert into Account_Audit_Master_Form
+										[
+											Added_User=zoho.loginuser
+											transection_type="deposit"
+											account_number=input.RD_account_number
+											amount=input.RD_deposit_amount
+											action_type="create"
+											module="RD"
+										]
+						)
+					}
+				}
+
+			}
+			audit_master1 as "audit master"
+			{
+				type =  form
+				form = RD_Transaction_Form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											insert into Account_Audit_Master_Form
+										[
+											Added_User=zoho.loginuser
+											transection_type="deposit"
+											action_type="Update"
+											amount=input.enter_amount
+											module="RD"
+											account_number=input.RD_account_number
+										]
+						)
+					}
+				}
+
+			}
+			audit_master2 as "audit master"
+			{
+				type =  form
+				form = SB_Closure_Form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											insert into Account_Audit_Master_Form
+										[
+											Added_User=zoho.loginuser
+											transection_type="withdraw"
+											action_type="close"
+											account_number=input.account_number
+											amount=input.closing_balance
+											module="Transaction"
+											Date_field=zoho.currentdate
+										]
+						)
+					}
+				}
+
+			}
+			audit_master3 as "audit master"
+			{
+				type =  form
+				form = RD_Closure_Form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											insert into Account_Audit_Master_Form
+										[
+											Added_User=zoho.loginuser
+											transection_type="withdraw"
+											action_type="close"
+											account_number=input.RD_account_number
+											amount=input.Maturity_Amount
+											module="Transaction"
+											Date_field=zoho.currentdate
+										]
+						)
+					}
+				}
+
+			}
+			amount_check as "amount check"
+			{
+				type =  form
+				form = SB_Transaction_Form
+				record event = on add or edit
+
+				on user input of enter_amount
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.account_balance < input.enter_amount && transection_type == "withdraw" || transection_type == "transfer")
+										{
+											alert "IN SUFFICIENT BALANCE & YOU ACCOUNT BALANCE IS =" + input.account_balance;
+											input.enter_amount = null;
+										}
+						)
+					}
+				}
+
+			}
+			check_same_account_number as "check same account number"
+			{
+				type =  form
+				form = SB_Transaction_Form
+				record event = on add or edit
+
+				on user input of account_number
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// ver=SB_Transaction_Form[ID!=null];
+										// if (ver.SB_account_number==ver.account_number.tonumber()) 
+										//     {
+										// 			alert "YOU ARE ENTER THE SAME ACCOUNT NUMBER PLZ CHECK THE ACCOUNT NUMBER" ;
+										// 	        input.account_number=null;
+										//     }
+										if(input.SB_account_number.sb_account_number == input.account_number)
+										{
+											alert "YOU ARE ENTER THE SAME ACCOUNT NUMBER PLZ CHECK THE ACCOUNT NUMBER";
+											input.account_number = null;
+										}
+						)
+					}
+				}
+
+			}
+			Send_Email_Form_Propertie as "Send Email - Form Properties"
+			{
+				type =  presuccess
+				form = customer_moster
+				on start
+				{
+					actions 
+					{
+						sendmail
+						(
+							from : "zoho.adminuserid"
+							to : "zoho.adminuserid"
+							subject : "Bank Application : New entry added"
+							message : "Hello,<br/><br/>A new entry added in 'customer_moster' form of 'Bank Application' application.<br/>"
+							attachments : template : _default as inline
+						)
+					}
+				}
+			}
+			disable as "disable"
+			{
+				type =  form
+				form = Account_Audit_Master_Form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable account_number,amount,action_type,audit_id,Date_field,module,transection_type;
+					}
+				}
+
+			}
+			disable1 as "disable"
+			{
+				type =  form
+				form = Transaction_Master_Form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable account_balance,account_type,account_number,amount,customer_name,transection_date,transection_id,transection_type;
+					}
+				}
+
+			}
+			disable2 as "disable"
+			{
+				type =  form
+				form = RD_Closure_Form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable end_date,Maturity_Amount,RD_Account_holder_name,rd_close_id,starting_date,transection_date;
+					}
+				}
+
+			}
+			disable3 as "disable"
+			{
+				type =  form
+				form = SB_Closure_Form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable account_close_date,account_open_date,account_status,close_id,closing_balance,customer_name;
+					}
+				}
+
+			}
+			disable4 as "disable"
+			{
+				type =  form
+				form = SB_Transaction_Form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable account_balance,account_type,age,Email,name,transection_date;
+					}
+				}
+
+			}
+		}
+
+
+
+		approval
+		{
+			rd_close_aprovel as "rd close aprovel"
+			{
+				type =  approval
+				form = RD_Closure_Form
+				display fields = [transection_date,rd_close_id,Auto_Number,RD_account_number,RD_Account_holder_name,starting_date,end_date]
+				on start
+				{
+				}
+				on level 1
+				{
+					on approve 
+					{
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "<div>Hii! ${RD_Account_holder_name}Your request has been approved.<br></div>"
+							)
+						}
+					}
+					on reject
+					{
+
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "<div>Hii!${RD_Account_holder_name}Your request has been rejected.<br></div>"
+							)
+						}
+					}
+				}
+			}
+			approvel as "approvel"
+			{
+				type =  approval
+				form = savings_master
+				display fields = [account_open_date,customer_id,name,age,Email,account_status,starting_deposit]
+				on start
+				{
+				}
+				on level 1
+				{
+					on approve 
+					{
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter,Email
+								subject : "Approval Request"
+								message : "<div>Your request has been approved.<br></div>"
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							input.account_status = "active";
+												sendmail
+												[
+													from :zoho.adminuserid
+													to :input.Email
+													subject :"bank approvel"
+													message :"your account is active"
+												]
+						)
+						}
+					}
+					on reject
+					{
+
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter,Email
+								subject : "Approval Request"
+								message : "<div>Your request has been rejected.<br></div>"
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							input.account_status = "inactive";
+												sendmail
+												[
+													from :zoho.adminuserid
+													to :input.Email
+													subject :"bank approvel status"
+													message :"your account is cancel"
+												]
+						)
+						}
+					}
+				}
+			}
+			SB_CLOSE_APPROV as "SB CLOSE APPROV"
+			{
+				type =  approval
+				form = SB_Closure_Form
+				display fields = [close_id,Auto_Number,account_number,customer_name,account_status,account_open_date,account_close_date]
+				on start
+				{
+				}
+				on level 1
+				{
+					on approve 
+					{
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "<div>Hii ${customer_name}&nbsp; Your SB close request has been approved.<br></div>"
+							)
+						}
+					}
+					on reject
+					{
+
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "<div>Hii! ${customer_name}&nbsp; Your SB Closing request has been rejected.<br></div>"
+							)
+						}
+					}
+				}
+			}
+		}
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Account_Audit_Master_Form
+			{
+				label placement = left
+			}
+			form customer_moster
+			{
+				label placement = left
+			}
+			form RD_Closure_Form
+			{
+				label placement = left
+			}
+			form RD_Transaction_Form
+			{
+				label placement = left
+			}
+			form RD_master
+			{
+				label placement = left
+			}
+			form savings_master
+			{
+				label placement = left
+			}
+			form SB_Closure_Form
+			{
+				label placement = left
+			}
+			form SB_Transaction_Form
+			{
+				label placement = left
+			}
+			form Transaction_Master_Form
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report customer_moster_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								customer_name as "customer name"
+								customer_id
+								customer_mobile_number as "customer mobile number"
+								dob
+								customer_email_id as "customer email id"
+								age
+								gender
+								Father_name as "Father name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								dob
+								age
+								gender
+								Father_name as "Father name"
+								customer_mobile_number as "customer mobile number"
+								customer_email_id as "customer email id"
+								customer_address as "customer address"
+								aadhar_uplode as "aadhar uplode"
+								customer_id
+								count_field as "count"
+								customer_name as "customer name"
+								aadhar_number as "aadhar number"
+								profile_photo as "profile photo"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report savings_master_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								account_open_date as "account open date"
+								customer_id as "customer id"
+								starting_deposit as "starting deposit"
+								age
+								account_status as "account status"
+								sb_account_number as "sb account number"
+								name
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								account_open_date as "account open date"
+								customer_id as "customer id"
+								starting_deposit as "starting deposit"
+								age
+								account_status as "account status"
+								sb_account_number as "sb account number"
+								count_field as "count"
+								name
+								Email
+								transection_id as "transection id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report RD_master_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								SB_account_number as "SB account number"
+								RD_account_number as "RD account number"
+								deposit_balance as "deposit balance"
+								account_open_date as "account open date"
+								RD_deposit_amount as "RD deposit amount"
+								RD_deposit_starting_date as "RD deposit starting date"
+								maturity_months as "maturity months"
+								intrest as "interest"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								SB_account_number as "SB account number"
+								deposit_balance as "deposit balance"
+								account_open_date as "account open date"
+								RD_deposit_amount as "RD deposit amount"
+								RD_deposit_starting_date as "RD deposit starting date"
+								maturity_months as "maturity months"
+								next_due_date as "next due date"
+								maturity_amount as "maturity amount"
+								RD_account_status as "RD account status"
+								customer_name as "customer name"
+								account_status as "account status"
+								intrest as "interest"
+								RD_account_number as "RD account number"
+								count_field as "count"
+								total_month_to_pay as "total month to pay"
+								monthly_pay_amount as "monthly pay amount"
+								rd_end_date as "rd end date"
+								Checkbox
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report RD_Transaction_Form_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								transection_id
+								transection_date
+								RD_account_number as "RD account number"
+								RD_Account_holder_name as "RD Account holder name"
+								rd_open_date as "rd open date"
+								maturity_month as "maturity month"
+								remaining_month_to_pay as "remaining month to pay"
+								next_due_date as "next due date"
+								intrest_rate as "intrest rate"
+								maturity_amount as "maturity amount"
+								monthly_pay_amount as "monthly pay amount"
+								RD_Balance_Before_Transaction as "RD Balance Before Transaction"
+								enter_amount as "enter amount"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Add 
+    		 				Print 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Print   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								transection_id
+								transection_date
+								RD_account_number as "RD account number"
+								RD_Account_holder_name as "RD Account holder name"
+								rd_open_date as "rd open date"
+								maturity_month as "maturity month"
+								remaining_month_to_pay as "remaining month to pay"
+								next_due_date as "next due date"
+								intrest_rate as "intrest rate"
+								maturity_amount as "maturity amount"
+								monthly_pay_amount as "monthly pay amount"
+								RD_Balance_Before_Transaction as "RD Balance Before Transaction"
+								enter_amount as "enter amount"
+								account_type
+								rd_end_date as "rd end date"
+								fine_amount as "fine amount"
+								total_amount as "total amount"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Print 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Sb_Transactions
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								transection_date
+								transection_id
+								SB_account_number as "SB account number"
+								name
+								age
+								Email
+								account_type
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								transection_date
+								transection_id
+								SB_account_number as "SB account number"
+								name
+								age
+								Email
+								account_type
+								transection_type
+								account_number as "account number"
+								enter_amount
+								account_balance
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Transaction_Masters
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								transection_id
+								transection_date
+								customer_name as "customer name"
+								account_type as "account type"
+								transection_type
+								amount
+								account_balance as "account balance"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								transection_id
+								transection_date
+								customer_name as "customer name"
+								account_type as "account type"
+								transection_type
+								amount
+								account_balance as "account balance"
+								account_number as "account number"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Sb_Closures
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								close_id as "close id"
+								Auto_Number as "Auto Number"
+								account_number as "account number"
+								customer_name as "customer name"
+								account_open_date as "account open date"
+								account_close_date as "account close date"
+								closing_balance as "closing balance"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								close_id as "close id"
+								Auto_Number as "Auto Number"
+								account_number as "account number"
+								customer_name as "customer name"
+								account_open_date as "account open date"
+								account_close_date as "account close date"
+								closing_balance as "closing balance"
+								reason_for_account_close as "reason for account close "
+								account_status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Rd_Closures
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								rd_close_id as "rd close id"
+								Auto_Number as "Auto Number"
+								RD_account_number as "RD account number"
+								RD_Account_holder_name as "RD Account holder name"
+								Maturity_Amount as "Maturity Amount"
+								starting_date as "starting date"
+								end_date as "end date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								rd_close_id as "rd close id"
+								Auto_Number as "Auto Number"
+								RD_account_number as "RD account number"
+								RD_Account_holder_name as "RD Account holder name"
+								Maturity_Amount as "Maturity Amount"
+								starting_date as "starting date"
+								end_date as "end date"
+								Transaction_Type as "Transaction Type"
+								transection_date
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Account_Audit_Master_Form_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								audit_id as "audit id"
+								Auto_Number as "Auto Number"
+								action_type as "action type"
+								module
+								account_number as "account number"
+								Date_field as "Date"
+								amount
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								audit_id as "audit id"
+								Auto_Number as "Auto Number"
+								action_type as "action type"
+								module
+								account_number as "account number"
+								Date_field as "Date"
+								amount
+								transection_type
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "tech-desktop"
+
+				section bank_application
+				{
+					displayname = "bank application"
+					icon = "business-bank"
+					page bank_application
+					{
+						icon = "business-bank"
+					}
+				}
+				section customer_moster
+				{
+					displayname = "customer_moster"
+					icon = "tech-desktop"
+					form  customer_moster
+					{
+						icon = "tech-desktop"
+					}
+					report customer_moster_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "tech-desktop"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section savings_master
+				{
+					displayname = "savings_master"
+					icon = "tech-desktop"
+					form  savings_master
+					{
+						icon = "tech-desktop"
+					}
+					report savings_master_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "tech-desktop"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section RD_master
+				{
+					displayname = "RD_master"
+					icon = "tech-desktop"
+					form  RD_master
+					{
+						icon = "tech-desktop"
+					}
+					report RD_master_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section RD_Transaction_Form
+				{
+					displayname = "RD Transaction Form"
+					icon = "design-paper-dev"
+					form  RD_Transaction_Form
+					{
+						icon = "tech-desktop"
+					}
+					report RD_Transaction_Form_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Sb_Transactions
+				{
+					displayname = "Sb Transactions"
+					icon = "business-calculator"
+					form  SB_Transaction_Form
+					{
+						icon = "design-paper-dev"
+					}
+					report All_Sb_Transactions
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Sb_Closures
+				{
+					displayname = "Sb Closures"
+					icon = "tech-desktop"
+					form  SB_Closure_Form
+					{
+						icon = "design-paper-dev"
+					}
+					report All_Sb_Closures
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Rd_Closures
+				{
+					displayname = "Rd Closures"
+					icon = "tech-desktop"
+					form  RD_Closure_Form
+					{
+						icon = "location-route-open"
+					}
+					report All_Rd_Closures
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Transaction_Masters
+				{
+					displayname = "Transaction Masters"
+					icon = "shopping-box-3d-67"
+					form  Transaction_Master_Form
+					{
+						icon = "design-2-form"
+					}
+					report All_Transaction_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Account_Audit_Master_Form
+				{
+					displayname = "Account_Audit_Master_Form"
+					icon = "tech-desktop"
+					form  Account_Audit_Master_Form
+					{
+						icon = "tech-desktop"
+					}
+					report Account_Audit_Master_Form_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 3
+			font = "lato"
+			color options
+			{
+				color = "2"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Account_Audit_Master_Form
+			{
+				label placement = auto
+			}
+			form customer_moster
+			{
+				label placement = auto
+			}
+			form RD_Closure_Form
+			{
+				label placement = auto
+			}
+			form RD_Transaction_Form
+			{
+				label placement = auto
+			}
+			form RD_master
+			{
+				label placement = auto
+			}
+			form savings_master
+			{
+				label placement = auto
+			}
+			form SB_Closure_Form
+			{
+				label placement = auto
+			}
+			form SB_Transaction_Form
+			{
+				label placement = auto
+			}
+			form Transaction_Master_Form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = turquoise
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Account_Audit_Master_Form
+			{
+				label placement = auto
+			}
+			form customer_moster
+			{
+				label placement = auto
+			}
+			form RD_Closure_Form
+			{
+				label placement = auto
+			}
+			form RD_Transaction_Form
+			{
+				label placement = auto
+			}
+			form RD_master
+			{
+				label placement = auto
+			}
+			form savings_master
+			{
+				label placement = auto
+			}
+			form SB_Closure_Form
+			{
+				label placement = auto
+			}
+			form SB_Transaction_Form
+			{
+				label placement = auto
+			}
+			form Transaction_Master_Form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = turquoise
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

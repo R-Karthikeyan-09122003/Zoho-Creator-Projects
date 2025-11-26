@@ -1,0 +1,857 @@
+/*
+ * Author       : karthikishore111
+ * Generated on : 26-Nov-2025 10:32:59
+ * Version      : 1.0
+ */
+ application "ice_cream_parler"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form ice_cream_type_master_form
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			ice_cream_flavor
+			(
+				type = picklist
+				maxchar = 100
+				values = {"chocolate","vanilla","strawberry","Mango","Butterscotch","Kunafa","Blackcurrant","Tender Coconut","Paan","Pistachio","Biscoff"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			ice_cream_flavor_amount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			ice_toppings
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Sweetened Syrups / Flavored Base","Condensed milk","Evaporated milk","Flavored syrups (e.g. mango, strawberry, ube, matcha)","Jelly Cubes","Grass jelly","Nata de coco","Coffee jelly","Lychee jelly","Beans & Legumes","Red beans (adzuki or kidney)","Mung beans","Chickpeas","Sweetened black beans","Fruits","Banana (saba or plantain, often caramelized)","Mango","Jackfruit (langka)","Pineapple","Coconut strips","Sago / Tapioca / Pearls","Mini sago pearls","Tapioca pearls","Popping boba (modern twist)","Leche Flan / Custards","Slices of leche flan (caramel custard)","Egg pudding","Ube Halaya / Sweet Pastes","Ube halaya (purple yam jam)","Sweetened red bean paste","Cereal / Crunchy Toppings","Cornflakes","Toasted rice (pinipig)","Crushed graham or Oreo","Ice Cream / Sorbet","Ube ice cream","Mango, coconut, vanilla, or matcha","Finishing Touch","More condensed milk drizzle","Shaved cheese (optional in some variants)","Chocolate or caramel syrup"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			ice_toppings_price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form order_ice_cream
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			SubForm
+			(
+				type = grid
+				ice_cream_flavor
+				(
+					type = picklist	
+					values  = ice_cream_type_master_form.ID
+    				displayformat = [ice_cream_flavor]
+					sortorder = ascending
+					width = medium
+				)
+				ice_cream_flavore_price
+				(
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+				ice_toppings
+				(
+					type = list	
+					values  = ice_cream_type_master_form.ID
+    				displayformat = [ice_toppings]
+					sortorder = ascending
+					height = 60px
+					width = medium
+				)
+				ice_toppings_price
+				(
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+				per_qty_amount
+				(
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Checkbox
+			(
+				type = checkboxes	
+				values = {"I have one more request"}
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Personalization
+			(
+				type = picklist
+				maxchar = 100
+				values = {"extra_crem","extra_coklat","heart shape"}
+				others option = true
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			grand_total
+			(
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list ice_cream_type_master_form_Report
+		{
+			displayName = "ice_cream_type_master_form Report"
+			show all rows from ice_cream_type_master_form    
+			(
+				ice_cream_flavor
+				ice_toppings
+				ice_cream_flavor_amount
+				ice_toppings_price
+			)
+		}
+		default list order_ice_cream_Report
+		{
+			displayName = "order_ice_cream Report"
+			show all rows from order_ice_cream    
+			(
+				Checkbox
+				Personalization
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Address 
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				SubForm.ice_cream_flavor as "SubForm"
+				grand_total
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			hide_field as "hide field"
+			{
+				type =  form
+				form = order_ice_cream
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											hide Personalization;
+						)
+					}
+				}
+
+			}
+			show_the_Personalization_ as "show the Personalization field"
+			{
+				type =  form
+				form = order_ice_cream
+				record event = on add or edit
+
+				on user input of Checkbox
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Checkbox == "I have one more request")
+										{
+											show Personalization;
+										}
+										else
+										{
+											hide Personalization;
+										}
+						)
+					}
+				}
+
+			}
+			get_ice_cream_price as "get ice cream price"
+			{
+				type =  form
+				form = order_ice_cream
+				record event = on add or edit
+
+				on user input of SubForm.ice_cream_flavor
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = ice_cream_type_master_form[ID == row.ice_cream_flavor];
+										row.ice_cream_flavore_price=var.ice_cream_flavor_amount;
+						)
+					}
+				}
+
+			}
+			price_get_for_toppings as "price get for toppings"
+			{
+				type =  form
+				form = order_ice_cream
+				record event = on add or edit
+
+				on user input of SubForm.ice_toppings
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = ice_cream_type_master_form[ID == row.ice_toppings];
+										count = 0;
+										for each  k in new
+										{
+											count = count + k.ice_toppings_price;
+										}
+										row.ice_toppings_price=count;
+										row.per_qty_amount=row.ice_cream_flavore_price + row.ice_toppings_price;
+										input.grand_total = 0;
+										for each  g in input.SubForm
+										{
+											input.grand_total = input.grand_total + g.per_qty_amount;
+										}
+										// row.ice_toppings_price=new.sum(ice_toppings_price);
+										// row.per_qty_amount=row.ice_toppings_price + row.ice_cream_flavore_price;
+										// input.grand_total = row.per_qty_amount;
+						)
+					}
+				}
+
+			}
+			dynamic_clear as "dynamic clear"
+			{
+				type =  form
+				form = order_ice_cream
+				record event = on add or edit
+
+				on add row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = ice_cream_type_master_form[ID != null].ID.getAll();
+										l = list();
+										for each  i in input.SubForm
+										{
+											l.add(i.ice_cream_flavor);
+										}
+										var.removeall(l);
+										row.ice_cream_flavor:ui.add(var);
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form ice_cream_type_master_form
+			{
+				label placement = left
+			}
+			form order_ice_cream
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report ice_cream_type_master_form_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								ice_cream_flavor
+								ice_toppings
+								ice_cream_flavor_amount
+								ice_toppings_price
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								ice_cream_flavor
+								ice_toppings
+								ice_cream_flavor_amount
+								ice_toppings_price
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report order_ice_cream_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Checkbox
+								Personalization
+								Name
+								Address
+								Phone_Number as "Phone"
+								SubForm.ice_cream_flavor as "SubForm"
+								grand_total
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Checkbox
+								Personalization
+								Name
+								Address
+								Phone_Number as "Phone"
+								SubForm.ice_cream_flavor as "SubForm"
+								grand_total
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section ice_cream_type_master_form
+				{
+					displayname = "ice_cream_type_master_form"
+					icon = "tech-desktop"
+					form  ice_cream_type_master_form
+					{
+						icon = "tech-desktop"
+					}
+					report ice_cream_type_master_form_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section order_ice_cream
+				{
+					displayname = "order_ice_cream"
+					icon = "tech-desktop"
+					form  order_ice_cream
+					{
+						icon = "tech-desktop"
+					}
+					report order_ice_cream_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 3
+			font = "lato"
+			color options
+			{
+				color = "2"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form ice_cream_type_master_form
+			{
+				label placement = auto
+			}
+			form order_ice_cream
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = red
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form ice_cream_type_master_form
+			{
+				label placement = auto
+			}
+			form order_ice_cream
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = red
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

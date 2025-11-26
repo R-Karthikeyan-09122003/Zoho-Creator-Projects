@@ -1,0 +1,3178 @@
+/*
+ * Author       : karthikishore111
+ * Generated on : 26-Nov-2025 10:30:24
+ * Version      : 1.0
+ */
+ application "SUPER MARKET"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Customer_Register
+		{
+			displayname = "Customer Register"
+			success message = "Customer Register Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Name
+			(
+    			type = text
+				displayname = "Name "
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Ex:KarthiKeyan R"
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Single_Line
+			(
+    			type = text
+				displayname = "Single Line"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			customer_id
+			(
+    			type = autonumber
+				displayname = "customer id"
+				start index = 25000
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form multi_sales_prodect_details
+		{
+			displayname = "multi sales prodect details"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			sales_date
+			(
+    			type = date
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer_ID_Name
+			(
+				type = picklist	
+				displayname = "Customer ID & Name"
+				values  = Customer_Register.ID
+    			displayformat = [customer_id + " - " + Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			bill_no
+			(
+    			type = autonumber
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			mult_sales_prodect_subform
+			(
+				type = grid
+				prodect_types
+				(
+					type = picklist	
+					displayname = "prodect_type"
+					values  = prodect_type.ID
+    				displayformat = [prodect_types]
+					sortorder = ascending
+					width = medium
+				)
+				prodect__details
+				(
+					type = picklist	
+					displayname = "prodect _details"
+					values  = prodect__details.ID
+    				displayformat = [prodect_id + " - " + prodect_name]
+					sortorder = ascending
+					width = medium
+				)
+				prodect_available_qty
+				(
+					type = number
+					width = medium
+				)
+				prodect_qty
+				(
+					type = number
+					initial value = 0
+					width = medium
+				)
+				per_qty_amount
+				(
+					type = INR
+					format = commadotindian
+					initial value = 0
+					width = medium
+				)
+				total_qty_amount
+				(
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			total_qty
+			(
+				type = number
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			grand_total
+			(
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form multi_purches_prodects
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			purchash_date
+			(
+    			type = date
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			suppiler_name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			multi_prodect_list_SubForm
+			(
+				type = grid
+				prodect_type
+				(
+					type = picklist	
+					values  = prodect_type.ID
+    				displayformat = [prodect_types]
+					sortorder = ascending
+					width = medium
+				)
+				prodect_id
+				(
+					type = picklist	
+					displayname = "prodect _id"
+					values  = prodect__details[prodect_type.ID == input.prodect_type].ID
+    				displayformat = [prodect_id + " - " + prodect_name]
+					sortorder = ascending
+					width = medium
+				)
+				prodect_qty
+				(
+					type = number
+					initial value = 0
+					width = medium
+				)
+				per_qty_amount
+				(
+					type = INR
+					format = commadotindian
+					initial value = 0
+					width = medium
+				)
+				total_qty_amount
+				(
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			grand_total
+			(
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form prodect__details
+		{
+			displayname = "prodect _details"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			prodect_type
+			(
+				type = picklist	
+				values  = prodect_type.ID
+    			displayformat = [prodect_types]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prodect_name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prodect_qty
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			buy_price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			sale_price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prodect_id
+			(
+    			type = autonumber
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form prodect_type
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have prodect_types
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form purchash_details
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			purchash_date
+			(
+    			type = date
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prodect_type
+			(
+				type = picklist	
+				values  = prodect_type.ID
+    			displayformat = [prodect_types]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prodect_name
+			(
+				type = picklist	
+				values  = prodect__details[prodect_type.ID == input.prodect_type].ID
+    			displayformat = [prodect_id + " - " + prodect_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			suppiler_name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prodect_qty
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prodect_price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			total_product_price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form retune_prodect
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			bill_no1
+			(
+				type = picklist	
+				displayname = "bill_no &customer_name"
+				values  = multi_sales_prodect_details[mult_sales_prodect_subform.prodect_qty > 0].ID
+    			displayformat = [bill_no]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			purchash_date
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			SubForm
+			(
+				type = grid
+				prodect_type
+				(
+					type = picklist	
+					values  = prodect_type.ID
+    				displayformat = [prodect_types]
+					sortorder = ascending
+					width = medium
+				)
+				prodect__name
+				(
+					type = picklist	
+					displayname = "prodect _name"
+					values  = prodect__details.ID
+    				displayformat = [prodect_name]
+					sortorder = ascending
+					width = medium
+				)
+				buy_qty
+				(
+					type = number
+					width = medium
+				)
+				retune_qty
+				(
+					type = number
+					displayname = "retune qty"
+					width = medium
+				)
+				per_qty_amount
+				(
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+				total_qty_amount
+				(
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			grand_total
+			(
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form sales_details
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			sales_date
+			(
+    			type = date
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prodect_type
+			(
+				type = picklist	
+				values  = prodect_type.ID
+    			displayformat = [prodect_types]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prodect___details
+			(
+				type = picklist	
+				displayname = "prodect __details"
+				values  = prodect__details[prodect_type.ID == input.prodect_type].ID
+    			displayformat = [prodect_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			customer_name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prodect_qty
+			(
+				type = number
+				initial value = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prodect_price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			total_prodect_price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form transaction
+		{
+			success message = "Transaction Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			transection_date
+			(
+    			type = date
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			transection_amount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			transection_id
+			(
+    			type = autonumber
+				start index = 6000001
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			transection_details
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			transection_type
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"credit","debit"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form update_qty_form
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Single_Line
+			(
+    			type = text
+				displayname = "Single Line"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Number
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form update_state_less
+		{
+			store data in zc = false
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			prodect_name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Number
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				Submit
+				(
+   					type = submit
+   					displayname = "Submit"
+				)
+				Reset
+				(
+   					type = reset
+   					displayname = "Reset"
+				)
+			}
+		}
+	}
+	reports
+	{
+		default list prodect_type_Report
+		{
+			displayName = "prodect_type Report"
+			show all rows from prodect_type    
+			(
+				prodect_types
+			)
+		}
+		default list prodect__details_Report
+		{
+			displayName = "prodect _details Report"
+			show all rows from prodect__details    
+			(
+				prodect_type
+				prodect_name
+				prodect_qty
+				buy_price
+				sale_price
+				prodect_id
+				custom action "BUY PRODECT"
+				(
+	  			workflow = buy_prodect_using_action_
+				show action in edit record menu = true
+				column header = "BUY PRODECT"
+				confirmation before execution
+				(
+					message for individual record = "Execute the BUY PRODECT action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+				custom action "update"
+				(
+	  			workflow = update_qty
+				show action in edit record menu = true
+				column header = "update"
+				)
+			)
+		}
+		default list purchash_details_Report
+		{
+			displayName = "purchash_details Report"
+			show all rows from purchash_details    
+			(
+				purchash_date
+				prodect_name
+				prodect_type
+				suppiler_name
+				prodect_qty
+				prodect_price
+				total_product_price
+			)
+		}
+		default list All_Transactions
+		{
+			displayName = "All Transactions"
+			show all rows from transaction    
+			(
+				transection_date
+				transection_id
+				transection_details
+				transection_type
+				transection_amount
+			)
+			group by
+			(
+				transection_type ascending
+			)
+			conditional formatting
+			(
+				"New Formatting"
+				{
+				condition = (transection_type == "debit")
+				fields = [transection_date]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+				"New Formatting"
+				{
+				condition = (transection_type == "credit")
+				fields = [transection_date]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+			)
+		}
+		default list sales_details_Report
+		{
+			displayName = "sales_details Report"
+			show all rows from sales_details    
+			(
+				sales_date
+				prodect_type
+				prodect___details as "prodect __details"
+				customer_name
+				prodect_qty
+				prodect_price
+				total_prodect_price
+			)
+		}
+		default list multi_purches_prodects_Report
+		{
+			displayName = "multi_purches_prodects Report"
+			show all rows from multi_purches_prodects    
+			(
+				purchash_date
+				suppiler_name
+				multi_prodect_list_SubForm.prodect_type as "multi_prodect_list_SubForm"
+				grand_total
+			)
+		}
+		default list multi_sales_prodect_details_Report
+		{
+			displayName = "multi sales prodect details Report"
+			show all rows from multi_sales_prodect_details    
+			(
+				sales_date
+				grand_total
+				total_qty
+				bill_no
+				mult_sales_prodect_subform
+				(
+					field = mult_sales_prodect_subform.prodect_types + " " + mult_sales_prodect_subform.prodect__details + " " + mult_sales_prodect_subform.prodect_qty
+				)
+				Customer_ID_Name as "Customer ID & Name"
+			)
+		}
+		default list update_qty_form_Report
+		{
+			displayName = "update_qty_form Report"
+			show all rows from update_qty_form    
+			(
+				Number
+				Single_Line as "Single Line"
+			)
+		}
+		default list retune_prodect_Report
+		{
+			displayName = "retune_prodect Report"
+			show all rows from retune_prodect    
+			(
+				bill_no1 as "bill_no &customer_name"
+				purchash_date
+				grand_total
+				name
+				SubForm
+				(
+					field = SubForm.prodect_type + " " + SubForm.prodect__name
+				)
+			)
+		}
+		default list All_Customer_Registers
+		{
+			displayName = "All Customer Registers"
+			show all rows from Customer_Register    
+			(
+				Name as "Name "
+				Email
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Single_Line as "Single Line"
+				customer_id as "customer id"
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			total_prodect_calculation as "total prodect calculation"
+			{
+				type =  form
+				form = purchash_details
+				record event = on add or edit
+
+				on user input of prodect_price
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.total_product_price = input.prodect_qty * input.prodect_price;
+						)
+					}
+				}
+
+			}
+			qty_incresed as "qty incresed"
+			{
+				type =  form
+				form = purchash_details
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = prodect__details[ID == input.prodect_name];
+										var.prodect_qty=var.prodect_qty + input.prodect_qty;
+						)
+					}
+				}
+
+			}
+			traction_details as "traction details"
+			{
+				type =  form
+				form = purchash_details
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = insert into transaction
+										[
+											transection_amount=input.prodect_qty * input.prodect_price
+											transection_date=zoho.currentdate
+											transection_details="puchers"
+											transection_type="debit"
+											Added_User=zoho.loginuser
+										];
+						)
+					}
+				}
+
+			}
+			calculate_total_qty_price as "calculate total qty price details"
+			{
+				type =  form
+				form = sales_details
+				record event = on add or edit
+
+				on user input of prodect_price
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.total_prodect_price = input.prodect_qty * input.prodect_price;
+						)
+					}
+				}
+
+			}
+			PRODECT_QTY_PRICE_GET as "PRODECT QTY PRICE GET"
+			{
+				type =  form
+				form = sales_details
+				record event = on add or edit
+
+				on user input of prodect___details
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = prodect__details[ID == input.prodect___details];
+										input.prodect_price = var.buy_price;
+						)
+					}
+				}
+
+			}
+			calculate_total_qty_price1 as "calculate total qty price details"
+			{
+				type =  form
+				form = sales_details
+				record event = on add or edit
+
+				on user input of prodect_qty
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = prodect__details[ID == input.prodect___details];
+										input.prodect_price = var.buy_price;
+						)
+					}
+				}
+
+			}
+			qty_reduce as "qty reduce"
+			{
+				type =  form
+				form = sales_details
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = prodect__details[ID = input.prodect___details];
+										new.prodect_qty=new.prodect_qty - input.prodect_qty;
+										var = insert into transaction
+										[
+											transection_date=zoho.currentdate
+											transection_details="sales"
+											transection_amount=input.total_prodect_price
+											transection_type="credit"
+											Added_User=zoho.loginuser
+										];
+						)
+					}
+				}
+
+			}
+			calculat_prodect_total_am as "calculat_prodect_total_amount_subfome"
+			{
+				type =  form
+				form = multi_purches_prodects
+				record event = on add or edit
+
+				on user input of multi_prodect_list_SubForm.prodect_qty
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											row.total_qty_amount=row.prodect_qty * row.per_qty_amount;
+										input.grand_total = 0;
+										for each  k in input.multi_prodect_list_SubForm
+										{
+											input.grand_total = k.total_qty_amount + input.grand_total;
+										}
+						)
+					}
+				}
+
+			}
+			calculat_prodect_total_am1 as "calculat_prodect_total_amount_subfome2"
+			{
+				type =  form
+				form = multi_purches_prodects
+				record event = on add or edit
+
+				on user input of multi_prodect_list_SubForm.per_qty_amount
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											row.total_qty_amount=row.prodect_qty * row.per_qty_amount;
+										input.grand_total = 0;
+										for each  k in input.multi_prodect_list_SubForm
+										{
+											input.grand_total = k.total_qty_amount + input.grand_total;
+										}
+						)
+					}
+				}
+
+			}
+			field_disible_for_subform as "field_disible_for_subform"
+			{
+				type =  form
+				form = multi_purches_prodects
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											disable multi_prodect_list_SubForm.total_qty_amount;
+						)
+					}
+				}
+
+			}
+			disible as "disible"
+			{
+				type =  form
+				form = multi_purches_prodects
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable purchash_date,grand_total;
+					}
+				}
+
+			}
+			prodect_qty_incresed_tran as "prodect qty incresed && transection update"
+			{
+				type =  form
+				form = multi_purches_prodects
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											for each  k in input.multi_prodect_list_SubForm
+										{
+											var = prodect__details[ID == k.prodect_id];
+											var.prodect_qty=var.prodect_qty + k.prodect_qty;
+										}
+										new = insert into transaction
+										[
+											transection_date=input.purchash_date
+											transection_amount=input.grand_total
+											transection_details="muti puches "
+											transection_type="debit"
+											Added_User=zoho.loginuser
+										];
+						)
+					}
+				}
+
+			}
+			prodect_qty_price_calcula as "prodect qty price calculaton_subfoem"
+			{
+				type =  form
+				form = multi_sales_prodect_details
+				record event = on add or edit
+
+				on user input of mult_sales_prodect_subform.prodect_qty
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											row.total_qty_amount=row.prodect_qty * row.per_qty_amount;
+										input.grand_total = 0;
+										for each  k in input.mult_sales_prodect_subform
+										{
+											input.grand_total = k.total_qty_amount + input.grand_total;
+										}
+						)
+					}
+				}
+
+			}
+			calculat_prodect_total_am2 as "calculat_prodect_total_amount_subfome2"
+			{
+				type =  form
+				form = multi_sales_prodect_details
+				record event = on add or edit
+
+				on user input of mult_sales_prodect_subform.per_qty_amount
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											row.total_qty_amount=row.prodect_qty * row.per_qty_amount;
+										input.grand_total = 0;
+										input.total_qty = 0;
+										for each  k in input.mult_sales_prodect_subform
+										{
+											input.grand_total = k.total_qty_amount + input.grand_total;
+										}
+						)
+					}
+				}
+
+			}
+			faching_data_for_prodect_ as "faching data for prodect details"
+			{
+				type =  form
+				form = multi_sales_prodect_details
+				record event = on add or edit
+
+				on user input of mult_sales_prodect_subform.prodect__details
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = prodect__details[ID == row.prodect__details];
+										row.prodect_available_qty=var.prodect_qty;
+										row.per_qty_amount=var.sale_price;
+						)
+					}
+				}
+
+			}
+			qty_reduce_in_prodect_det as "qty reduce in prodect details"
+			{
+				type =  form
+				form = multi_sales_prodect_details
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											for each  k in input.mult_sales_prodect_subform
+										{
+											var = prodect__details[ID == k.prodect__details];
+											var.prodect_qty=var.prodect_qty - k.prodect_qty;
+										}
+										new = insert into transaction
+										[
+											transection_date=input.sales_date
+											transection_amount=input.grand_total
+											transection_type="credit"
+											transection_details="sales"
+											Added_User=zoho.loginuser
+										];
+										new = Customer_Register[ID == input.Customer_ID_Name];
+										firstmap = Map();
+										valuelist = list();
+										for each  k in input.mult_sales_prodect_subform
+										{
+											firstmap.put("name",k.prodect__details);
+											// 	firstmap.put("bill_id", input.bill_no);
+											firstmap.put("quantity",k.prodect_qty);
+											firstmap.put("item_order",input.total_qty);
+											firstmap.put("rate",k.per_qty_amount);
+											valuelist.add(firstmap);
+										}
+										secoundmap = Map();
+										secoundmap.put("customer_id",new.Single_Line);
+										secoundmap.put("date",input.sales_date.tostring("yyyy-mm-dd"));
+										secoundmap.put("line_items",valuelist);
+										secoundmap.put("notes","Thank You For Your purchase");
+										secoundmap.put("terms","If you are return the prodect amount not can be refund only allow for change other prodects");
+										invoicee = invokeurl
+										[
+											url :"https://www.zohoapis.in/books/v3/invoices?organization_id=60055615957"
+											type :POST
+											parameters:secoundmap.tostring()
+											connection:"zoho_books_connection"
+										];
+										info invoicee;
+						)
+					}
+				}
+
+			}
+			check_stack_details as "check stack details"
+			{
+				type =  form
+				form = multi_sales_prodect_details
+				record event = on add or edit
+
+				on user input of mult_sales_prodect_subform.prodect_qty
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.prodect_available_qty < row.prodect_qty)
+										{
+											alert "stock not avilable";
+										}
+						)
+					}
+				}
+
+			}
+			disible1 as "disible"
+			{
+				type =  form
+				form = multi_sales_prodect_details
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable grand_total,sales_date,total_qty;
+					}
+				}
+
+			}
+			disible_subform_field as "disible subform field"
+			{
+				type =  form
+				form = multi_sales_prodect_details
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											disable mult_sales_prodect_subform.prodect_available_qty;
+										disable mult_sales_prodect_subform.total_qty_amount;
+										disable mult_sales_prodect_subform.per_qty_amount;
+						)
+					}
+				}
+
+			}
+			add_the_qty_by_using_the_ as "add the qty by using the action butten"
+			{
+				type =  form
+				form = update_qty_form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = prodect__details[prodect_name == input.Single_Line];
+										var.prodect_qty=var.prodect_qty + input.Number;
+										openUrl("#Script:page.parent.refresh","parent window");
+						)
+					}
+				}
+
+			}
+			total_qty_get as "total qty get"
+			{
+				type =  form
+				form = multi_sales_prodect_details
+				record event = on add or edit
+
+				on user input of mult_sales_prodect_subform.prodect_qty
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.total_qty = 0;
+										count = 0;
+										for each  k in input.mult_sales_prodect_subform
+										{
+											count = count + k.prodect_qty;
+										}
+										input.total_qty = count;
+						)
+					}
+				}
+
+			}
+			reduced_the_qty_after as "reduced the qty after"
+			{
+				type =  form
+				form = multi_sales_prodect_details
+				record event = on add or edit
+
+				on delete row of mult_sales_prodect_subform
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.grand_total = input.grand_total - row.total_qty_amount;
+										input.total_qty = input.total_qty - row.prodect_qty;
+						)
+					}
+				}
+
+			}
+			look_up_the_details_from_ as "look up the details from bill no"
+			{
+				type =  form
+				form = retune_prodect
+				record event = on add or edit
+
+				on user input of bill_no1
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = multi_sales_prodect_details[ID == input.bill_no1];
+										// input.name = var.customer_name;
+										input.purchash_date = var.sales_date;
+										input.grand_total = var.grand_total;
+										for each  k in var.mult_sales_prodect_subform
+										{
+											new = retune_prodect.SubForm();
+											new.prodect_type=k.prodect_types;
+											new.prodect__name=k.prodect__details;
+											new.per_qty_amount=k.per_qty_amount;
+											new.total_qty_amount=k.total_qty_amount;
+											new.buy_qty=k.prodect_qty;
+											input.SubForm.insert(new);
+										}
+						)
+					}
+				}
+
+			}
+			reduced_the_qty_after1 as "reduced the qty after"
+			{
+				type =  form
+				form = retune_prodect
+				record event = on add or edit
+
+				on delete row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.grand_total = input.grand_total - row.total_qty_amount;
+						)
+					}
+				}
+
+			}
+			incresed_qty as "incresed_qty"
+			{
+				type =  form
+				form = retune_prodect
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											for each  k in input.SubForm
+										{
+											new = prodect__details[ID == k.prodect__name];
+											new.prodect_qty=new.prodect_qty - k.retune_qty;
+										}
+										var = multi_sales_prodect_details[ID == input.bill_no1];
+										for each  g in input.SubForm
+										{
+											for each  rec in var.mult_sales_prodect_subform
+											{
+												if(rec.prodect__details == g.prodect__name)
+												{
+													rec.prodect_qty=rec.prodect_qty - g.retune_qty;
+												}
+											}
+										}
+						)
+					}
+				}
+
+			}
+			qty_incresed_state_less_f as "qty incresed state less form"
+			{
+				type =  form
+				form = update_state_less
+				button = Submit
+				on click
+				{
+					actions 
+					{
+					on click
+					(
+						var = prodect__details[prodect_name == input.prodect_name];
+										var.prodect_qty=var.prodect_qty + input.Number;
+										openUrl("#Script:page.parent.refresh","parent window");
+					)
+					}
+				}
+			}
+			dynamic_clear2 as "dynamic clear"
+			{
+				type =  form
+				form = multi_sales_prodect_details
+				record event = on add or edit
+
+				on user input of mult_sales_prodect_subform.prodect_types
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = prodect__details[prodect_type == row.prodect_types].ID.getAll();
+										new = input.mult_sales_prodect_subform.prodect__details.getall();
+										info new;
+										var.removeAll(new);
+										row.prodect__details:ui.add(var);
+										// newli= list();
+										// for each i in input.mult_sales_prodect_subform
+										// {
+										// 	newli.add(i.prodect__details);
+										// } 
+										//  var.removeall(newli);
+										// row.prodect__details:ui.add(var);
+						)
+					}
+				}
+
+			}
+			Intergration_in_zoho_book as "Intergration in zoho books"
+			{
+				type =  form
+				form = Customer_Register
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											oldmap = Map();
+										oldmap.put("contact_name",input.Name);
+										oldmap.put("company_name","RK Super Market");
+										oldmap.put("contact_type","customer");
+										new_map = Map();
+										new_map.put("email",input.Email);
+										new_map.put("phone",input.Phone_Number);
+										newlist = list();
+										newlist.add(new_map);
+										oldmap.put("contact_persons",newlist);
+										boooks = invokeurl
+										[
+											url :"https://www.zohoapis.in/books/v3/contacts?organization_id=60055615957"
+											type :POST
+											parameters:oldmap.tostring()
+											connection:"zoho_books_connection"
+										];
+										info boooks;
+										input.Single_Line = boooks.get("contact").get("contact_id");
+										// var = boooks.get("contact").get("contact_id");
+										// input.Books_Customer_id = var.toNumber();
+						)
+					}
+				}
+
+			}
+			Intergratioin_for_Zoho_In as "Intergratioin for Zoho Inventory"
+			{
+				type =  form
+				form = prodect__details
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											firstmap = Map();
+										firstmap.put("name",input.prodect_name);
+										firstmap.put("rate",input.sale_price);
+										firstmap.put("purchase_rate",input.buy_price);
+										k = zoho.inventory.createRecord("items","60055615957",firstmap);
+										info k;
+										// ZohoInventory = invokeurl
+										// [
+										// 	url :"https://www.zohoapis.in/inventory/v1/items?organization_id=60055615957"
+										// 	type :POST
+										// 	parameters:firstmap.tostring()
+										// 	connection:"zoho_oauth_connection1"
+										// ];
+										// info ZohoInventory;
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+		functions
+		{
+			buy_prodect_using_action_ as "buy prodect using action butten"
+			{
+				type =  functions
+				form = prodect__details
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#Form:update_qty_form?Single_Line=" + input.prodect_name,"popup window");
+					)
+					}
+				}
+			}
+			update_qty as "update qty"
+			{
+				type =  functions
+				form = prodect__details
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#Form:update_state_less?prodect_name=" + input.prodect_name,"popup window","height=<height>,width=<width>");
+					)
+					}
+				}
+			}
+		}
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	connections
+	{
+		zoho_books_connection
+		(
+			displayname = "Zoho Books Connection"
+			connector = zohobooks
+			permissions = {"all_operations","create_account","create_bill","create_credit_note","create_customer","create_customer_payment","create_custom_module_record","create_expense","create_invoice","create_item","create_journal","create_location","create_purchase_order","create_quote","create_recurring_bill","create_recurring_expense","create_retainer_invoice","create_sales_order","create_vendor","create_vendor_credit","create_vendor_payment","get_account","get_all_accounts","get_all_bills","get_all_credit_notes","get_all_currencies","get_all_customers","get_all_customer_payments","get_all_custom_modules","get_all_custom_module_records","get_all_expenses","get_all_invoices","get_all_items","get_all_journals","get_all_locations","get_all_organizations","get_all_projects","get_all_purchase_accounts","get_all_purchase_orders","get_all_quotes","get_all_recurring_bills","get_all_recurring_expenses","get_all_retainer_invoices","get_all_sales_accounts","get_all_sales_orders","get_all_states","get_all_stock_accounts","get_all_taxes","get_all_tax_authorities","get_all_tds_taxes","get_all_vendors","get_all_vendor_credits","get_all_vendor_payments","get_bill","get_credit_note","get_customer","get_customer_payment","get_custom_module_record","get_expense","get_invoice","get_item","get_journal","get_purchase_order","get_quote","get_recurring_bill","get_recurring_expense","get_retainer_invoice","get_sales_order","get_vendor","get_vendor_credit","get_vendor_payment","search_bills","search_customers","search_customer_payments","search_expenses","search_invoices","search_items","search_journals","search_purchase_orders","search_quotes","search_recurring_bills","search_recurring_expenses","search_sales_orders","search_vendors","search_vendor_credits","search_vendor_payments","sync_customers","sync_invoices","sync_items","sync_purchase_orders","sync_quotes","sync_sales_orders","sync_vendors","update_account","update_bill","update_credit_note","update_customer","update_customer_payment","update_custom_module_record","update_expense","update_invoice","update_item","update_journal","update_location","update_purchase_order","update_quote","update_recurring_bill","update_recurring_expense","update_retainer_invoice","update_sales_order","update_vendor","update_vendor_credit","update_vendor_payment"}
+		)
+	}
+	web
+	{
+		forms
+		{
+			form Customer_Register
+			{
+				label placement = left
+			}
+			form multi_sales_prodect_details
+			{
+				label placement = left
+			}
+			form multi_purches_prodects
+			{
+				label placement = left
+			}
+			form prodect__details
+			{
+				label placement = left
+			}
+			form prodect_type
+			{
+				label placement = left
+			}
+			form purchash_details
+			{
+				label placement = left
+			}
+			form retune_prodect
+			{
+				label placement = left
+			}
+			form sales_details
+			{
+				label placement = left
+			}
+			form transaction
+			{
+				label placement = left
+			}
+			form update_qty_form
+			{
+				label placement = left
+			}
+			form update_state_less
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report prodect_type_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								prodect_types
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								prodect_types
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report prodect__details_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								prodect_type
+								prodect_name
+								prodect_qty
+								buy_price
+								sale_price
+								prodect_id
+								"BUY PRODECT"
+								"update"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								prodect_type
+								prodect_name
+								prodect_qty
+								buy_price
+								sale_price
+								prodect_id
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report purchash_details_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								purchash_date
+								prodect_name
+								prodect_type
+								suppiler_name
+								prodect_qty
+								prodect_price
+								total_product_price
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								purchash_date
+								prodect_name
+								prodect_type
+								suppiler_name
+								prodect_qty
+								prodect_price
+								total_product_price
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Transactions
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								transection_date
+								transection_id
+								transection_details
+								transection_type
+								transection_amount
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								transection_date
+								transection_id
+								transection_details
+								transection_type
+								transection_amount
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report sales_details_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								sales_date
+								prodect_type
+								prodect___details as "prodect __details"
+								customer_name
+								prodect_qty
+								prodect_price
+								total_prodect_price
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								sales_date
+								prodect_type
+								prodect___details as "prodect __details"
+								customer_name
+								prodect_qty
+								prodect_price
+								total_prodect_price
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report multi_purches_prodects_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								purchash_date
+								suppiler_name
+								multi_prodect_list_SubForm.prodect_type as "multi_prodect_list_SubForm"
+								grand_total
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								purchash_date
+								suppiler_name
+								multi_prodect_list_SubForm.prodect_type as "multi_prodect_list_SubForm"
+								grand_total
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report multi_sales_prodect_details_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								sales_date
+								mult_sales_prodect_subform.prodect_types as "mult_sales_prodect_subform"
+								grand_total
+								total_qty
+								bill_no
+								Customer_ID_Name as "Customer ID & Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								sales_date
+								mult_sales_prodect_subform.prodect_types as "mult_sales_prodect_subform"
+								grand_total
+								total_qty
+								bill_no
+								Customer_ID_Name as "Customer ID & Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report update_qty_form_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Number
+								Single_Line as "Single Line"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Number
+								Single_Line as "Single Line"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report retune_prodect_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								bill_no1 as "bill_no &customer_name"
+								purchash_date
+								SubForm.prodect_type as "SubForm"
+								grand_total
+								name
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								bill_no1 as "bill_no &customer_name"
+								purchash_date
+								SubForm.prodect_type as "SubForm"
+								grand_total
+								name
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Customer_Registers
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name as "Name "
+								Email
+								Phone_Number as "Phone"
+								Single_Line as "Single Line"
+								customer_id as "customer id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name as "Name "
+								Email
+								Phone_Number as "Phone"
+								Single_Line as "Single Line"
+								customer_id as "customer id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section prodect_type
+				{
+					displayname = "prodect_type"
+					icon = "tech-desktop"
+					form  prodect_type
+					{
+						icon = "tech-desktop"
+					}
+					report prodect_type_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section prodect__details
+				{
+					displayname = "prodect _details"
+					icon = "tech-desktop"
+					form  prodect__details
+					{
+						icon = "tech-desktop"
+					}
+					report prodect__details_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section purchash_details
+				{
+					displayname = "purchash_details"
+					icon = "tech-desktop"
+					form  purchash_details
+					{
+						icon = "tech-desktop"
+					}
+					report purchash_details_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Transactions
+				{
+					displayname = "Transactions"
+					icon = "business-calculator"
+					form  transaction
+					{
+						icon = "shopping-receipt"
+					}
+					report All_Transactions
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section sales_details
+				{
+					displayname = "sales_details"
+					icon = "tech-desktop"
+					form  sales_details
+					{
+						icon = "tech-desktop"
+					}
+					report sales_details_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section multi_purches_prodects
+				{
+					displayname = "multi_purches_prodects"
+					icon = "tech-desktop"
+					form  multi_purches_prodects
+					{
+						icon = "tech-desktop"
+					}
+					report multi_purches_prodects_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section multi_sales_prodect_details
+				{
+					displayname = "multi sales prodect details"
+					icon = "shopping-tag-sale"
+					form  multi_sales_prodect_details
+					{
+						icon = "shopping-tag-sale"
+					}
+					report multi_sales_prodect_details_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section update_qty_form
+				{
+					displayname = "update_qty_form"
+					icon = "tech-desktop"
+					form  update_qty_form
+					{
+						icon = "tech-desktop"
+					}
+					report update_qty_form_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section retune_prodect
+				{
+					displayname = "retune_prodect"
+					icon = "tech-desktop"
+					form  retune_prodect
+					{
+						icon = "tech-desktop"
+					}
+					report retune_prodect_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section update_state_less
+				{
+					displayname = "update_state_less"
+					icon = "tech-desktop"
+					form  update_state_less
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Customer_Registers
+				{
+					displayname = "Customer Registers"
+					icon = "shopping-cash-register"
+					form  Customer_Register
+					{
+						icon = "shopping-cash-register"
+					}
+					report All_Customer_Registers
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 3
+			font = "lato"
+			color options
+			{
+				color = "2"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Customer_Register
+			{
+				label placement = auto
+			}
+			form multi_sales_prodect_details
+			{
+				label placement = auto
+			}
+			form multi_purches_prodects
+			{
+				label placement = auto
+			}
+			form prodect__details
+			{
+				label placement = auto
+			}
+			form prodect_type
+			{
+				label placement = auto
+			}
+			form purchash_details
+			{
+				label placement = auto
+			}
+			form retune_prodect
+			{
+				label placement = auto
+			}
+			form sales_details
+			{
+				label placement = auto
+			}
+			form transaction
+			{
+				label placement = auto
+			}
+			form update_qty_form
+			{
+				label placement = auto
+			}
+			form update_state_less
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				menu color = "#0f367f"
+				header color = "#1e4690"
+				name = "custom_color"
+				brand color = "#08788b"
+				type = "custom"
+				sub menu color = "#1e4690"
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Customer_Register
+			{
+				label placement = auto
+			}
+			form multi_sales_prodect_details
+			{
+				label placement = auto
+			}
+			form multi_purches_prodects
+			{
+				label placement = auto
+			}
+			form prodect__details
+			{
+				label placement = auto
+			}
+			form prodect_type
+			{
+				label placement = auto
+			}
+			form purchash_details
+			{
+				label placement = auto
+			}
+			form retune_prodect
+			{
+				label placement = auto
+			}
+			form sales_details
+			{
+				label placement = auto
+			}
+			form transaction
+			{
+				label placement = auto
+			}
+			form update_qty_form
+			{
+				label placement = auto
+			}
+			form update_state_less
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				menu color = "#0f367f"
+				header color = "#1e4690"
+				name = "custom_color"
+				brand color = "#08788b"
+				type = "custom"
+				sub menu color = "#1e4690"
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

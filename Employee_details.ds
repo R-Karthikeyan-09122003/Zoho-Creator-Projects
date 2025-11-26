@@ -1,0 +1,977 @@
+/*
+ * Author       : karthikishore111
+ * Generated on : 26-Nov-2025 10:26:29
+ * Version      : 1.0
+ */
+ application "Employee details"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form employee_details
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have emp_name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			emp_id
+			(
+    			type = autonumber
+				start index = 1000
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have dob
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have emp_Phone
+			(
+    			type = phonenumber
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			doj
+			(
+    			type = date
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			no_of_leave
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have emp_role
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Manager","HR","Team Lead","Developer"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have emp_basic_salary
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have emp_da
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have emp_pf
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have emp_lop
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have emp_commission
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have emp_tax
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have emp_net_salary
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form employee_finder
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have customer_id
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have emp_Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			dob
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			net_salary
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			emp_role
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list employee_details_Report
+		{
+			displayName = "employee_details Report"
+			show all rows from employee_details    
+			(
+				emp_name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				emp_id
+				emp_Phone
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Email
+				doj
+				emp_role
+				emp_basic_salary
+				dob
+				age
+				emp_da
+				emp_pf
+				emp_lop
+				emp_commission
+				emp_tax
+				emp_net_salary
+				no_of_leave
+			)
+		}
+		default list employee_finder_Report
+		{
+			displayName = "employee_finder Report"
+			show all rows from employee_finder    
+			(
+				customer_id
+				emp_Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				dob
+				net_salary
+				emp_role
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			emp_field_disable as "emp field disable"
+			{
+				type =  form
+				form = employee_details
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable emp_basic_salary,doj,age,emp_commission,emp_da,emp_net_salary,emp_pf,emp_tax,emp_lop;
+					}
+				}
+
+			}
+			emp_salary_calculation as "emp_salary_calculation"
+			{
+				type =  form
+				form = employee_details
+				record event = on add or edit
+
+				on user input of emp_role
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.emp_role.equalsIgnoreCase("Manager"))
+										{
+											input.emp_basic_salary = 200000;
+										}
+										else if(input.emp_role.equalsIgnoreCase("HR"))
+										{
+											input.emp_basic_salary = 100000;
+										}
+										else if(input.emp_role.equalsIgnoreCase("Team Lead"))
+										{
+											input.emp_basic_salary = 50000;
+										}
+										else if(input.emp_role.equalsIgnoreCase("Developer"))
+										{
+											input.emp_basic_salary = 25000;
+										}
+						)
+					}
+				}
+
+			}
+			age_calculation_program as "age calculation program"
+			{
+				type =  form
+				form = employee_details
+				record event = on add or edit
+
+				on user input of dob
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.dob != null)
+										{
+											var = zoho.currentdate.getYear();
+											var1 = input.dob.getYear();
+											var2 = var - var1;
+											input.age = var2;
+											show age;
+											if(var2 < 18)
+											{
+												alert "you are not eligible";
+												input.dob = null;
+												input.age = null;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			hide as "hide"
+			{
+				type =  form
+				form = employee_details
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											hide age;
+						)
+					}
+				}
+
+			}
+			tax_calculation as "tax calculation"
+			{
+				type =  form
+				form = employee_details
+				record event = on add or edit
+
+				on user input of emp_basic_salary
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.emp_da = input.emp_basic_salary / 100 * 50;
+										input.emp_pf = input.emp_basic_salary / 100 * 12;
+										input.emp_lop = (input.emp_basic_salary + input.emp_da) / 26 * input.no_of_leave;
+										if(input.emp_role.equalsIgnoreCase("Manager"))
+										{
+											input.emp_commission = input.emp_basic_salary / 100 * 12;
+										}
+										else if(input.emp_role.equalsIgnoreCase("HR"))
+										{
+											input.emp_commission = input.emp_basic_salary / 100 * 5;
+										}
+										else if(input.emp_role.equalsIgnoreCase("Team Lead"))
+										{
+											input.emp_commission = 0;
+										}
+										else if(input.emp_role.equalsIgnoreCase("Developer"))
+										{
+											input.emp_commission = 0;
+										}
+										if(input.emp_basic_salary <= 30000)
+										{
+											input.emp_tax = input.emp_basic_salary / 100 * 10;
+										}
+										else if(input.emp_basic_salary >= 31000 && input.emp_basic_salary <= 50000)
+										{
+											input.emp_tax = input.emp_basic_salary / 100 * 20;
+										}
+										else
+										{
+											input.emp_tax = input.emp_basic_salary / 100 * 30;
+										}
+										// / input.emp_net_salary =( input.emp_basic_salary + input.emp_da + input.emp_commission) - (input.emp_tax - input.emp_lop - input.emp_pf);
+										ver = input.emp_basic_salary + input.emp_da + input.emp_commission;
+										VER2 = input.emp_tax + input.emp_lop + input.emp_pf;
+										input.emp_net_salary = ver - VER2;
+										// input.emp_tax = input.emp_basic_salary / 100 * 20;
+										if(input.emp_net_salary < 0)
+										{
+											input.emp_net_salary = 0;
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											// if(input.emp_basic_salary < 30000)
+										// {
+										// 	input.emp_tax = input.emp_basic_salary / 100 * 10;
+										// }
+										// else if(input.emp_basic_salary > 31000 && input.emp_basic_salary < 50000)
+										// {
+										// 	input.emp_tax = input.emp_basic_salary / 100 * 20;
+										// }
+										// else
+										// {
+										// 	input.emp_tax = input.emp_basic_salary / 100 * 30;
+										// }
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											// // input.emp_net_salary =( input.emp_basic_salary + input.emp_da + input.emp_commission) - (input.emp_tax - input.emp_lop - input.emp_pf);
+										// ver = input.emp_basic_salary + input.emp_da + input.emp_commission;
+										// VER2 = input.emp_tax + input.emp_lop + input.emp_pf;
+										// input.emp_net_salary = ver - VER2;
+						)
+					}
+				}
+
+			}
+			emp_disable__finder as "emp_disable _finder"
+			{
+				type =  form
+				form = employee_finder
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable dob,emp_Name,emp_role,net_salary;
+					}
+				}
+
+			}
+			find_id as "find id"
+			{
+				type =  form
+				form = employee_finder
+				record event = on add or edit
+
+				on user input of customer_id
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = employee_details[emp_id = input.customer_id];
+										input.emp_Name = var.emp_name;
+										input.dob = var.dob;
+										input.emp_role = var.emp_role;
+										input.net_salary = var.emp_net_salary;
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form employee_details
+			{
+				label placement = left
+			}
+			form employee_finder
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report employee_details_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								emp_name
+								emp_id
+								emp_Phone
+								Email
+								doj
+								emp_role
+								emp_basic_salary
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								emp_name
+								emp_id
+								emp_Phone
+								Email
+								doj
+								emp_role
+								emp_basic_salary
+								dob
+								age
+								emp_da
+								emp_pf
+								emp_lop
+								emp_commission
+								emp_tax
+								emp_net_salary
+								no_of_leave
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report employee_finder_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								customer_id
+								emp_Name
+								dob
+								net_salary
+								emp_role
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								customer_id
+								emp_Name
+								dob
+								net_salary
+								emp_role
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section employee_details
+				{
+					displayname = "employee_details"
+					icon = "tech-desktop"
+					form  employee_details
+					{
+						icon = "tech-desktop"
+					}
+					report employee_details_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section employee_finder
+				{
+					displayname = "employee_finder"
+					icon = "tech-desktop"
+					form  employee_finder
+					{
+						icon = "tech-desktop"
+					}
+					report employee_finder_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 3
+			font = "lato"
+			color options
+			{
+				color = "2"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form employee_details
+			{
+				label placement = auto
+			}
+			form employee_finder
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = red
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form employee_details
+			{
+				label placement = auto
+			}
+			form employee_finder
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = red
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
